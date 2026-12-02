@@ -1,0 +1,20 @@
+{
+  "name": "mirth-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "mirth.spec.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:itsm": "playwright test sapphire-tckt-close.spec.js --retries=0 --reporter=line"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "directories": {
+    "test": "tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

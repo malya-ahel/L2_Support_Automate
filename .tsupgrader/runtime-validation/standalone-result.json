@@ -1,0 +1,63 @@
+{
+  "planHash": "e273e49405659553ad2ba72373ae97cc750b02f9f6e3f0c996f7fb3edca328c7",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-02T08:06:24.3060183Z",
+  "retryCount": 2,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 9922,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\r\n\u003E mirth-playwright@1.0.0 test:itsm\r\n\u003E playwright test sapphire-tckt-close.spec.js --retries=0 --reporter=line\r\n\r\n\r\nRunning 1 test using 1 worker\r\n\r\n[1/1] tests\\sapphire-tckt-close.spec.js:27:1 \u203A Resolve violated SLA ticket\r\n  1) tests\\sapphire-tckt-close.spec.js:27:1 \u203A Resolve violated SLA ticket \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n\r\n    Error: Please set the ITSM_PASS environment variable\r\n\r\n      26 |\r\n      27 | test(\u0027Resolve violated SLA ticket\u0027, async ({ page }) =\u003E {\r\n    \u003E 28 |   if (!PASSWORD) throw new Error(\u0027Please set the ITSM_PASS environment variable\u0027);\r\n         |                        ^\r\n      29 |\r\n      30 |   // 1. Login\r\n      31 |   await page.goto(LOGIN_URL, { waitUntil: \u0027domcontentloaded\u0027 });\r\n        at D:\\Mirth\\mirth-playwright\\tests\\sapphire-tckt-close.spec.js:28:24\r\n\r\n    attachment #1: screenshot (image/png) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n    test-results\\sapphire-tckt-close-Resolve-violated-SLA-ticket\\test-failed-1.png\r\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n\r\n    Error Context: test-results\\sapphire-tckt-close-Resolve-violated-SLA-ticket\\error-context.md\r\n\r\n\r\n  1 failed\r\n    tests\\sapphire-tckt-close.spec.js:27:1 \u203A Resolve violated SLA ticket \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\r\n",
+        "durationMs": 4544,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Users\\1500298\\AppData\\Local\\Programs\\nodejs\\npm.CMD",
+        "args": [
+          "ci"
+        ],
+        "cwd": "D:\\Mirth\\mirth-playwright",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Users\\1500298\\AppData\\Local\\Programs\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "test:itsm"
+        ],
+        "cwd": "D:\\Mirth\\mirth-playwright",
+        "env": {
+          "CONFIRM_RESOLVE": "no"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
