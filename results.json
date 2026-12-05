@@ -2,13 +2,13 @@
   "config": {
     "argv": [
       "C:\\Users\\1500298\\AppData\\Local\\Programs\\nodejs\\node.exe",
-      "D:\\Mirth\\mirth-playwright\\node_modules\\@playwright\\test\\cli.js",
+      "D:\\Mirth\\l2_support_automate_pw\\node_modules\\@playwright\\test\\cli.js",
       "test",
-      "sapphire-tckt-close.spec.js",
+      "sapphire-tckt-close-v1.2.spec.js",
       "--headed"
     ],
-    "configFile": "D:\\Mirth\\mirth-playwright\\playwright.config.js",
-    "rootDir": "D:/Mirth/mirth-playwright/tests",
+    "configFile": "D:\\Mirth\\l2_support_automate_pw\\playwright.config.js",
+    "rootDir": "D:/Mirth/l2_support_automate_pw/tests",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "D:/Mirth/mirth-playwright/test-results",
+        "outputDir": "D:/Mirth/l2_support_automate_pw/test-results",
         "repeatEach": 1,
         "retries": 1,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "D:/Mirth/mirth-playwright/tests",
+        "testDir": "D:/Mirth/l2_support_automate_pw/tests",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -67,23 +67,23 @@
   },
   "suites": [
     {
-      "title": "sapphire-tckt-close.spec.js",
-      "file": "sapphire-tckt-close.spec.js",
+      "title": "sapphire-tckt-close-v1.2.spec.js",
+      "file": "sapphire-tckt-close-v1.2.spec.js",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "Resolve violated SLA ticket and a random non-violated ticket",
-          "ok": true,
+          "title": "Resolve non-violated tickets only",
+          "ok": false,
           "tags": [],
           "tests": [
             {
-              "timeout": 240000,
+              "timeout": 1200000,
               "annotations": [
                 {
                   "type": "serial",
                   "location": {
-                    "file": "D:\\Mirth\\mirth-playwright\\tests\\sapphire-tckt-close.spec.js",
+                    "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
                     "line": 0,
                     "column": 0
                   }
@@ -96,48 +96,67 @@
                 {
                   "workerIndex": 0,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 31108,
-                  "errors": [],
-                  "stdout": [
-                    {
-                      "text": "Found 10 ticket(s) in My Open Request.\n"
+                  "status": "failed",
+                  "duration": 36049,
+                  "error": {
+                    "message": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png",
+                    "stack": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1115:5",
+                    "location": {
+                      "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
+                      "column": 9,
+                      "line": 84
                     },
+                    "snippet": "\u001b[0m \u001b[90m 82 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 83 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 84 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 85 |\u001b[39m }\n \u001b[90m 86 |\u001b[39m\n \u001b[90m 87 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
                     {
-                      "text": "Violated ticket SR-11-26-03478\n"
-                    },
-                    {
-                      "text": "SR-11-26-03478: Resolved link located. Not clicked because CONFIRM_RESOLVE is not \"yes\".\n"
-                    },
-                    {
-                      "text": "Random non-violated ticket SR-11-26-03974 (3 of 9)\n"
-                    },
-                    {
-                      "text": "SR-11-26-03974: Resolved link located. Not clicked because CONFIRM_RESOLVE is not \"yes\".\n"
+                      "location": {
+                        "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
+                        "column": 9,
+                        "line": 84
+                      },
+                      "message": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png\n\n  82 |   const file = `${name}.png`;\n  83 |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});\n> 84 |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);\n     |         ^\n  85 | }\n  86 |\n  87 | /**\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1115:5"
                     }
                   ],
+                  "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-05T11:40:39.647Z",
+                  "startTime": "2026-12-05T05:52:34.545Z",
                   "annotations": [
                     {
                       "type": "serial",
                       "location": {
-                        "file": "D:\\Mirth\\mirth-playwright\\tests\\sapphire-tckt-close.spec.js",
+                        "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
                         "line": 0,
                         "column": 0
                       }
                     }
                   ],
-                  "attachments": []
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-Resolve-non-violated-tickets-only\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-Resolve-non-violated-tickets-only\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
+                    "column": 9,
+                    "line": 84
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
-          "id": "b679012979035c273933-e74f9289bcc1d711740a",
-          "file": "sapphire-tckt-close.spec.js",
-          "line": 137,
+          "id": "4430a02c646efb6c28b9-3872130a5c25f63cb435",
+          "file": "sapphire-tckt-close-v1.2.spec.js",
+          "line": 1098,
           "column": 1
         }
       ]
@@ -145,11 +164,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-05T11:40:39.218Z",
-    "duration": 32871.214,
-    "expected": 1,
+    "startTime": "2026-12-05T05:52:34.024Z",
+    "duration": 37774.703,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 1,
     "flaky": 0
   }
 }
