@@ -12,30 +12,82 @@
 # Error details
 
 ```
-Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png
+Error: A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: manual-session-sign-in-required.png
 ```
 
 # Page snapshot
 
 ```yaml
-- generic [ref=f1e2]:
-  - generic:
-    - list [ref=f1e5]:
-      - listitem [ref=f1e6]: Welcome to comprehensive IT Service Management portal.
-    - generic [ref=f1e7]:
-      - paragraph [ref=f1e9]: Incorrect username or password. Type the correct username and password and try again.
-      - generic [ref=f1e12]:
-        - generic [ref=f1e13]:
-          - textbox [ref=f1e14]
-          - generic: Username
-        - generic [ref=f1e15]:
-          - textbox [ref=f1e16]
-          - generic: Password
-      - generic [ref=f1e17]:
-        - button "Login" [ref=f1e19] [cursor=pointer]
-        - link "Forgot Password" [ref=f1e21] [cursor=pointer]:
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - link "x" [ref=f1e3] [cursor=pointer]:
+      - /url: javascript:void(0)
+    - generic [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - heading "Hey, 1500298 !" [level=1] [ref=f1e7]
+        - paragraph [ref=f1e8]: Do you want to Sign-In?
+      - generic [ref=f1e9]:
+        - button "Yes" [ref=f1e10] [cursor=pointer]
+        - button "No" [ref=f1e11] [cursor=pointer]
+  - generic [ref=f1e13]:
+    - list [ref=f1e14]:
+      - listitem [ref=f1e15]:
+        - link "" [ref=f1e16] [cursor=pointer]:
           - /url: javascript:void(0)
-      - paragraph [ref=f1e22]: SapphireIMS 2026. All Rights Reserved.This portal is best viewed in Chrome, Firefox, IE 9 and above with 1366x768 resolution.
+      - listitem [ref=f1e19]:
+        - link "J" [ref=f1e20] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e23]:
+        - link "B" [ref=f1e24] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e27]:
+        - link "C" [ref=f1e28] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e31]:
+        - link "D" [ref=f1e32] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e35]:
+        - link "F" [ref=f1e36] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e39]:
+        - link "I" [ref=f1e40] [cursor=pointer]:
+          - /url: javascript:void(0)
+      - listitem [ref=f1e43]:
+        - link "" [ref=f1e44] [cursor=pointer]:
+          - /url: javascript:void(0)
+    - link "Pin Panel" [ref=f1e48] [cursor=pointer]:
+      - /url: javascript:void(0)
+  - link "Filter" [ref=f1e50] [cursor=pointer]:
+    - /url: javascript:void(0)
+  - banner [ref=f1e56]:
+    - generic [ref=f1e57]:
+      - link "Sapphire" [ref=f1e59] [cursor=pointer]:
+        - /url: viewTicketList.do
+      - generic [ref=f1e60]:
+        - generic [ref=f1e61]:
+          - heading [level=1] [ref=f1e62]:
+            - strong [ref=f1e63]: Hello MALYA BANTA JENA - 1500298,
+            - text: how can I help you today?
+          - paragraph [ref=f1e64]: Got a request to be fulfilled? report an incident? I have got you covered, let me help you out.
+        - generic [ref=f1e65]:
+          - link [ref=f1e66] [cursor=pointer]:
+            - /url: javascript:void(0)
+          - textbox "Tell me, your request/incident" [ref=f1e67]
+      - generic [ref=f1e68]:
+        - generic [ref=f1e69]:
+          - navigation:
+            - list:
+              - listitem [ref=f1e70]:
+                - link [ref=f1e71] [cursor=pointer]:
+                  - /url: "#"
+                  - text: Create New
+                  - strong [ref=f1e72]: +
+              - listitem
+              - listitem
+        - link "M1" [ref=f1e74] [cursor=pointer]:
+          - /url: javascript:void(0)
+  - text: X
+  - textbox [ref=f1e77]
 ```
 
 # Test source
@@ -46,7 +98,7 @@ Error: Still on the login page after submitting. Check credentials or any error 
   3   | const LOGIN_URL =
   4   |   process.env.ITSM_URL ||
   5   |   'https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do';
-  6   | const USERNAME = process.env.ITSM_USER || '1023992';
+  6   | const USERNAME = process.env.ITSM_USER || '1500298';
   7   | const PASSWORD = process.env.ITSM_PASS;
   8   | const CONFIRM_RESOLVE = process.env.CONFIRM_RESOLVE === 'yes';
   9   | const DRY_RUN = !CONFIRM_RESOLVE;
@@ -125,7 +177,7 @@ Error: Still on the login page after submitting. Check credentials or any error 
   82  |   const file = `${name}.png`;
   83  |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});
 > 84  |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);
-      |         ^ Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png
+      |         ^ Error: A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: manual-session-sign-in-required.png
   85  | }
   86  | 
   87  | /**

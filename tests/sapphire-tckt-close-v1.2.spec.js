@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const LOGIN_URL =
   process.env.ITSM_URL ||
   'https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do';
-const USERNAME = process.env.ITSM_USER || '1023992';
+const USERNAME = process.env.ITSM_USER || '1500298';
 const PASSWORD = process.env.ITSM_PASS;
 const CONFIRM_RESOLVE = process.env.CONFIRM_RESOLVE === 'yes';
 const DRY_RUN = !CONFIRM_RESOLVE;

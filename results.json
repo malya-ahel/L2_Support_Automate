@@ -97,10 +97,10 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 36049,
+                  "duration": 13069,
                   "error": {
-                    "message": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png",
-                    "stack": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1115:5",
+                    "message": "Error: A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: manual-session-sign-in-required.png",
+                    "stack": "Error: A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: manual-session-sign-in-required.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at dismissSessionPopup (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:100:7)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1118:3",
                     "location": {
                       "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
                       "column": 9,
@@ -115,13 +115,13 @@
                         "column": 9,
                         "line": 84
                       },
-                      "message": "Error: Still on the login page after submitting. Check credentials or any error message on screen. URL: https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do?loginErrorID=2. Screenshot: login-failed.png\n\n  82 |   const file = `${name}.png`;\n  83 |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});\n> 84 |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);\n     |         ^\n  85 | }\n  86 |\n  87 | /**\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1115:5"
+                      "message": "Error: A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: manual-session-sign-in-required.png\n\n  82 |   const file = `${name}.png`;\n  83 |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});\n> 84 |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);\n     |         ^\n  85 | }\n  86 |\n  87 | /**\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:84:9)\n    at dismissSessionPopup (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:100:7)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1118:3"
                     }
                   ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-05T05:52:34.545Z",
+                  "startTime": "2026-12-05T06:33:10.510Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -164,8 +164,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-05T05:52:34.024Z",
-    "duration": 37774.703,
+    "startTime": "2026-12-05T06:33:10.042Z",
+    "duration": 15055.685,
     "expected": 0,
     "skipped": 0,
     "unexpected": 1,
