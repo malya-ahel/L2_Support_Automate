@@ -582,6 +582,9 @@ async function dumpYesButton(yes, ticketNo) {
       tag: el.tagName,
       id: el.id,
       cls: String(el.className),
+      type: el.getAttribute('type'),
+      onclick: el.getAttribute('onclick'),
+      formId: el.form ? el.form.id : null,
       rect: { top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width), height: Math.round(r.height) },
       html: el.outerHTML.slice(0, 300)
     };
@@ -600,18 +603,9 @@ function waitForReasonForm(page, ms) {
 /**
  * Presses the Yes button by several methods. After each one, checks whether the
  * reason form opened (not whether the prompt disappeared). Returns the form match or null.
- * The mouse down/up/click event method is tried first, since it is the one that worked.
  */
 async function pressPromptYes(page, yes, ticketNo) {
   const attempts = [
-    ['mouse down, up and click events', async () => {
-      await yes.loc.evaluate(el => {
-        el.scrollIntoView({ block: 'center' });
-        for (const type of ['mousedown', 'mouseup', 'click']) {
-          el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
-        }
-      });
-    }],
     ['mouse click at centre', async () => {
       await yes.loc.scrollIntoViewIfNeeded().catch(() => {});
       await page.waitForTimeout(300);
@@ -620,6 +614,14 @@ async function pressPromptYes(page, yes, ticketNo) {
       await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
     }],
     ['element.click()', async () => clickByScript(yes.loc)],
+    ['mouse down and up events', async () => {
+      await yes.loc.evaluate(el => {
+        el.scrollIntoView({ block: 'center' });
+        for (const type of ['mousedown', 'mouseup', 'click']) {
+          el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+        }
+      });
+    }],
     ['focus and Enter key', async () => {
       await yes.loc.focus();
       await page.keyboard.press('Enter');
@@ -646,7 +648,7 @@ async function pressPromptYes(page, yes, ticketNo) {
 /**
  * Handles the violation form shown for violated SLA tickets:
  *   1. "Please enter the reason for violation for SLA(s)" -> press Yes until the reason form opens
- *   2. "Reason for violation (...)" form -> choose "Other", enter the reason, click Update
+ *   2. "Reason for violation (...)" form -> choose "Other", type VIOLATION_TEXT, click Update
  * Returns false if the violation prompt doesn't appear.
  */
 async function handleViolationReason(page, ticketNo) {
@@ -666,34 +668,27 @@ async function handleViolationReason(page, ticketNo) {
   if (!yes) await fail(page, `${ticketNo}-no-yes`, 'Yes button not found on the violation prompt.');
   await dumpYesButton(yes, ticketNo);
 
-  const reasonForm = await pressPromptYes(page, yes, ticketNo);
-  if (!reasonForm) {
+  const reasonLabel = await pressPromptYes(page, yes, ticketNo);
+  if (!reasonLabel) {
     await dumpReasonTexts(page, ticketNo);
     await fail(page, `${ticketNo}-yes-failed`,
       'Yes did not open the reason form by any method. See the "Yes button" and "Visible reason text" sections in the log.');
   }
 
   // 3. Choose "Other"
-  const chosen = await chooseReasonOther(page, reasonForm, ticketNo);
+  const chosen = await chooseReasonOther(page, reasonLabel, ticketNo);
   if (!chosen) {
     await fail(page, `${ticketNo}-no-other`,
       `"${VIOLATION_REASON}" could not be selected. See the "Reason area" table and the candidates line in the log, and ${ticketNo}-reason-dropdown.png.`);
   }
   await page.waitForTimeout(500);
 
-  // 4. Enter the required reason detail.
-  let detail = reasonForm.scope.getByPlaceholder(/Enter Reason Here/i).first();
-  if (!(await detail.isVisible().catch(() => false))) {
-    detail = reasonForm.scope.locator('textarea:visible').last();
-  }
-  if (!(await detail.isVisible().catch(() => false))) {
-    await fail(page, `${ticketNo}-no-reason-text`,
-      'The "Enter Reason Here" text box was not visible after selecting Other.');
-  }
-  await detail.fill(VIOLATION_TEXT);
-  const typed = (await detail.inputValue().catch(async () =>
-    detail.innerText().catch(() => '')
-  )).trim();
+  // 4. Type the reason text
+  const textBox = await findVisible(page,
+    s => s.locator('textarea:visible, input[type="text"]:visible').last(), 5000);
+  if (!textBox) await fail(page, `${ticketNo}-no-reason-text`, 'Reason text box not found.');
+  await textBox.loc.fill(VIOLATION_TEXT);
+  const typed = (await textBox.loc.inputValue().catch(() => '')).trim();
   if (typed !== VIOLATION_TEXT) {
     await fail(page, `${ticketNo}-reason-text-mismatch`,
       `Reason text reads "${typed}", expected "${VIOLATION_TEXT}".`);
@@ -712,7 +707,6 @@ async function handleViolationReason(page, ticketNo) {
   console.log(`${ticketNo}: violation reason set to "${VIOLATION_REASON}" with text "${VIOLATION_TEXT}".`);
   return true;
 }
-
 /**
  * Finds the frame whose body is the CKEditor editing area (class "cke_editable").
  */
