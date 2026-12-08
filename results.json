@@ -97,25 +97,25 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 98624,
+                  "duration": 486998,
                   "error": {
-                    "message": "Error: The session popup remained visible after repeated attempts to dismiss it. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: session-popup-not-dismissed.png",
-                    "stack": "Error: The session popup remained visible after repeated attempts to dismiss it. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: session-popup-not-dismissed.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\n    at dismissSessionPopup (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:249:5)\n    at reselectResolvedAfterViolation (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:967:3)\n    at resolveFromList (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1163:24)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1336:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1379:5",
+                    "message": "Error: mouse.move: Target page, context or browser has been closed",
+                    "stack": "Error: mouse.move: Target page, context or browser has been closed\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:369:20)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1365:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1420:5",
                     "location": {
                       "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                      "column": 9,
-                      "line": 177
+                      "column": 20,
+                      "line": 369
                     },
-                    "snippet": "\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m"
+                    "snippet": "\u001b[0m \u001b[90m 367 |\u001b[39m     \u001b[33m?\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmin(viewport\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m rowBox\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m rowBox\u001b[33m.\u001b[39mheight \u001b[33m/\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m 368 |\u001b[39m     \u001b[33m:\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mfloor(viewport\u001b[33m.\u001b[39mheight \u001b[33m*\u001b[39m \u001b[35m0.75\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 369 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mmove(wheelX\u001b[33m,\u001b[39m wheelY)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 370 |\u001b[39m\n \u001b[90m 371 |\u001b[39m   \u001b[90m// Scroll the page and every scrollable list to the bottom, then wait for rows to render.\u001b[39m\n \u001b[90m 372 |\u001b[39m   \u001b[90m// Retry several times: the list loads its rows lazily as it scrolls.\u001b[39m\u001b[0m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                        "column": 9,
-                        "line": 177
+                        "column": 20,
+                        "line": 369
                       },
-                      "message": "Error: The session popup remained visible after repeated attempts to dismiss it. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: session-popup-not-dismissed.png\n\n\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m\n\u001b[2m    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\u001b[22m\n\u001b[2m    at dismissSessionPopup (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:249:5)\u001b[22m\n\u001b[2m    at reselectResolvedAfterViolation (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:967:3)\u001b[22m\n\u001b[2m    at resolveFromList (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1163:24)\u001b[22m\n\u001b[2m    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1336:11)\u001b[22m\n\u001b[2m    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1379:5\u001b[22m"
+                      "message": "Error: mouse.move: Target page, context or browser has been closed\n\n  367 |     ? Math.max(0, Math.min(viewport.height - 1, rowBox.y + rowBox.height / 2))\n  368 |     : Math.floor(viewport.height * 0.75);\n> 369 |   await page.mouse.move(wheelX, wheelY);\n      |                    ^\n  370 |\n  371 |   // Scroll the page and every scrollable list to the bottom, then wait for rows to render.\n  372 |   // Retry several times: the list loads its rows lazily as it scrolls.\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:369:20)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1365:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1420:5"
                     }
                   ],
                   "stdout": [
@@ -123,25 +123,19 @@
                       "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Filter panel not found, reloading the ticket list.\n"
-                    },
-                    {
-                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
-                    },
-                    {
                       "text": "Age rule: Submitted and Last updated must be before 2026-09-08 (3 months ago).\n"
                     },
                     {
-                      "text": "Ticket resolution limit: 10 successfully closed ticket(s).\n"
+                      "text": "Ticket resolution limit: 20 successfully closed ticket(s).\n"
                     },
                     {
                       "text": "Fetched 4 open ticket(s): 0 eligible, 4 ignored.\n"
                     },
                     {
-                      "text": "  row SR-12-26-07652: violated=false submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-07967: violated=true submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-07020: violated=false submitted=2026-12-07 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-07652: violated=false submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
                     },
                     {
                       "text": "  row SR-12-26-06798: violated=false submitted=2026-12-07 last-updated=0 days ago eligible=false\n"
@@ -153,100 +147,7 @@
                       "text": "Filter panel is still open; it may cover the ticket list.\n"
                     },
                     {
-                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
-                    },
-                    {
-                      "text": "Wheel scrolling loaded more tickets (14 ticket(s) found).\n"
-                    },
-                    {
-                      "text": "Fetched 14 open ticket(s): 9 eligible, 5 ignored.\n"
-                    },
-                    {
-                      "text": "  row SR-12-26-07652: violated=false submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
-                    },
-                    {
-                      "text": "  row SR-12-26-07020: violated=false submitted=2026-12-07 last-updated=0 days ago eligible=false\n"
-                    },
-                    {
-                      "text": "  row SR-12-26-06798: violated=false submitted=2026-12-07 last-updated=0 days ago eligible=false\n"
-                    },
-                    {
-                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=0 days ago eligible=false\n"
-                    },
-                    {
-                      "text": "  row SR-12-25-17840: violated=true submitted=2025-12-18 last-updated=6 days ago eligible=false\n"
-                    },
-                    {
-                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=374 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=374 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=426 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row SR-09-25-09913: violated=true submitted=2025-09-11 last-updated=423 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row INC-08-25-12589: violated=true submitted=2025-08-30 last-updated=464 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row SR-08-25-24274: violated=true submitted=2025-08-27 last-updated=468 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row SR-08-25-24009: violated=true submitted=2025-08-26 last-updated=468 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row INC-08-25-10417: violated=true submitted=2025-08-25 last-updated=469 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "  row SR-08-25-22864: violated=true submitted=2025-08-25 last-updated=469 days ago eligible=true\n"
-                    },
-                    {
-                      "text": "Ticket 1: SR-11-25-22290 (violated, submitted 2025-11-22, last updated about 374 days ago)\n"
-                    },
-                    {
-                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
-                    },
-                    {
-                      "text": "SR-11-25-22290: SLA violation prompt shown. Clicking Yes.\n"
-                    },
-                    {
-                      "text": "--- Yes button for SR-11-25-22290 ---\n"
-                    },
-                    {
-                      "text": "{\n  \"tag\": \"BUTTON\",\n  \"id\": \"yesBtn\",\n  \"cls\": \"applyBtn yesBtn\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": -486,\n    \"left\": 538,\n    \"width\": 79,\n    \"height\": 30\n  },\n  \"html\": \"<button id=\\\"yesBtn\\\" class=\\\"applyBtn yesBtn\\\">Yes</button>\"\n}\n"
-                    },
-                    {
-                      "text": "--- end Yes button ---\n"
-                    },
-                    {
-                      "text": "SR-11-25-22290: Yes via mouse click at centre did not open the reason form.\n"
-                    },
-                    {
-                      "text": "SR-11-25-22290: Yes via element.click() did not open the reason form.\n"
-                    },
-                    {
-                      "text": "SR-11-25-22290: reason form opened after Yes (mouse down and up events).\n"
-                    },
-                    {
-                      "text": "Selected \"Other\" from the reason dropdown.\n"
-                    },
-                    {
-                      "text": "SR-11-25-22290: violation reason set to \"Other\" with text \"Issue Resolved as per SLA\".\n"
-                    },
-                    {
-                      "text": "Dismissing the \"Already signed in\" popup with Ok.\n"
-                    },
-                    {
-                      "text": "Dismissing the \"Already signed in\" popup with Ok.\n"
-                    },
-                    {
-                      "text": "Dismissing the \"Already signed in\" popup with Ok.\n"
-                    },
-                    {
-                      "text": "Dismissing the \"Already signed in\" popup with Ok.\n"
+                      "text": "Sign-in prompt went away on re-check; continuing.\n"
                     },
                     {
                       "text": "All browser sessions closed.\n"
@@ -254,7 +155,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T10:16:59.662Z",
+                  "startTime": "2026-12-08T11:44:41.942Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -267,11 +168,6 @@
                   ],
                   "attachments": [
                     {
-                      "name": "screenshot",
-                      "contentType": "image/png",
-                      "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-R-97593-ckets-older-than-AGE-MONTHS\\test-failed-1.png"
-                    },
-                    {
                       "name": "error-context",
                       "contentType": "text/markdown",
                       "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-R-97593-ckets-older-than-AGE-MONTHS\\error-context.md"
@@ -279,8 +175,8 @@
                   ],
                   "errorLocation": {
                     "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                    "column": 9,
-                    "line": 177
+                    "column": 20,
+                    "line": 369
                   }
                 }
               ],
@@ -289,7 +185,7 @@
           ],
           "id": "4430a02c646efb6c28b9-b88fbad7e29888624e1b",
           "file": "sapphire-tckt-close-v1.2.spec.js",
-          "line": 1376,
+          "line": 1417,
           "column": 1
         }
       ]
@@ -297,8 +193,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T10:16:58.826Z",
-    "duration": 100709.403,
+    "startTime": "2026-12-08T11:44:41.422Z",
+    "duration": 488605.30000000005,
     "expected": 0,
     "skipped": 0,
     "unexpected": 1,

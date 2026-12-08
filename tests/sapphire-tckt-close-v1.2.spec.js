@@ -197,7 +197,7 @@ async function dismissSessionPopup(page) {
       'The session redirected to Security Details. Complete any required account verification manually before rerunning.');
   }
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const signInPrompt = await findVisible(page,
       s => s.getByText(/Do you want to Sign-In/i), 500);
     if (signInPrompt) {
@@ -239,8 +239,13 @@ async function dismissSessionPopup(page) {
       await fail(page, 'already-signed-in-popup',
         'The "Already signed in" popup appeared, but its Ok button was not found.');
     }
-    await clickByScript(ok.loc);
-    await page.waitForTimeout(500);
+    // A real mouse click first; the script-level click doesn't always trigger the page handler.
+    try {
+      await ok.loc.click({ timeout: 3000 });
+    } catch (err) {
+      await clickByScript(ok.loc);
+    }
+    await page.waitForTimeout(1500);
   }
 
   const promptRemains = await findVisible(page,
@@ -363,21 +368,28 @@ async function advanceToNextTicketPage(page, currentRows) {
     : Math.floor(viewport.height * 0.75);
   await page.mouse.move(wheelX, wheelY);
 
-  const scrollDeadline = Date.now() + 8000;
-  let wheelStep = 0;
-  while (Date.now() < scrollDeadline) {
-    const deltaY = wheelStep % 3 === 2
-      ? -Math.round(viewport.height * 0.2)
-      : Math.round(viewport.height * 0.65);
-    await page.mouse.wheel(0, deltaY);
-    wheelStep++;
-    await page.waitForTimeout(500);
+  // Scroll the page and every scrollable list to the bottom, then wait for rows to render.
+  // Retry several times: the list loads its rows lazily as it scrolls.
+  for (let attempt = 1; attempt <= 8; attempt++) {
+    for (const frame of page.frames()) {
+      await frame.evaluate(() => {
+        const scroller = document.scrollingElement || document.documentElement;
+        scroller.scrollTop = scroller.scrollHeight;
+        document.querySelectorAll('body *').forEach(el => {
+          if (el.scrollHeight > el.clientHeight + 8 && /(auto|scroll)/i.test(getComputedStyle(el).overflowY)) {
+            el.scrollTop = el.scrollHeight;
+          }
+        });
+      }).catch(() => {});
+    }
+    await page.waitForTimeout(2500);
     await waitForTicketListReady(page);
     const afterScroll = await getTicketRows(page);
     if (afterScroll?.rows.some(row => !currentTicketNos.has(row.ticketNo))) {
-      console.log(`Wheel scrolling loaded more tickets (${afterScroll.rows.length} ticket(s) found).`);
+      console.log(`Scrolling loaded more tickets (attempt ${attempt}, ${afterScroll.rows.length} ticket(s) found).`);
       return true;
     }
+    console.log(`Scroll attempt ${attempt}: no new tickets yet.`);
   }
 
   const nextSelector = [
@@ -842,12 +854,16 @@ async function handleViolationReason(page, ticketNo) {
   }
   await page.waitForTimeout(500);
 
-  // 4. Type the reason text
-  const textBox = await findVisible(page,
-    s => s.locator('textarea:visible, input[type="text"]:visible').last(), 5000);
+  // 4. Type the reason text into the reason box under "Reason for violation".
+  const textBox = await findReasonTextBox(page);
   if (!textBox) await fail(page, `${ticketNo}-no-reason-text`, 'Reason text box not found.');
-  await textBox.loc.fill(VIOLATION_TEXT);
-  const typed = (await textBox.loc.inputValue().catch(() => '')).trim();
+  console.log(`${ticketNo}: reason box found by ${textBox.how}.`);
+  await textBox.loc.click();
+  await textBox.loc.fill('').catch(() => {});
+  await textBox.loc.pressSequentially(VIOLATION_TEXT, { delay: 30 });
+  await textBox.loc.press('Tab').catch(() => {});
+  await page.waitForTimeout(500);
+  const typed = await readFieldText(textBox.loc);
   if (typed !== VIOLATION_TEXT) {
     await fail(page, `${ticketNo}-reason-text-mismatch`,
       `Reason text reads "${typed}", expected "${VIOLATION_TEXT}".`);
@@ -866,6 +882,31 @@ async function handleViolationReason(page, ticketNo) {
   console.log(`${ticketNo}: violation reason set to "${VIOLATION_REASON}" with text "${VIOLATION_TEXT}".`);
   return true;
 }
+/**
+ * Finds the reason text box under "Reason for violation". Tries the "Enter Reason" placeholder
+ * first, then any visible textarea, then any editable area. Returns { loc, how } or null.
+ */
+async function findReasonTextBox(page) {
+  const picks = [
+    ['placeholder "Enter Reason"', s => s.locator('[placeholder*="Enter Reason" i]')],
+    ['textarea', s => s.locator('textarea')],
+    ['editable area', s => s.locator('[contenteditable="true"]')],
+  ];
+  for (const [how, pick] of picks) {
+    const found = await findVisible(page, pick, 3000);
+    if (found) return { loc: found.loc, how };
+  }
+  return null;
+}
+
+/** Reads the text in a textarea, input or editable element, trimmed. */
+async function readFieldText(loc) {
+  const value = await loc.evaluate(el =>
+    el.value !== undefined ? el.value : (el.innerText || el.textContent || '')
+  ).catch(() => '');
+  return String(value).trim();
+}
+
 /**
  * Finds the frame whose body is the CKEditor editing area (class "cke_editable").
  */
@@ -964,42 +1005,42 @@ async function enterComment(page) {
 
 /** Re-applies Resolved after the violation reason has been saved. */
 async function reselectResolvedAfterViolation(page, ticketNo) {
+  console.log(`${ticketNo}: reason saved. Waiting for the page to settle before choosing Resolved again.`);
+  await page.waitForTimeout(2000);
   await dismissSessionPopup(page);
-  let row = await relocateRow(page, ticketNo);
-  if (!row) {
-    await openMyOpenRequests(page);
-    row = await relocateRow(page, ticketNo);
-  }
-  if (!row) {
-    await fail(page, `${ticketNo}-row-after-reason`,
-      'Ticket row was not found after saving the violation reason.');
-  }
 
-  await row.locator.scrollIntoViewIfNeeded().catch(() => {});
-  const submitText = row.locator.getByText(/^\s*Submit as:/i)
-    .filter({ visible: true }).first();
-  if (!(await submitText.waitFor({ state: 'visible', timeout: 8000 })
-    .then(() => true).catch(() => false))) {
-    await fail(page, `${ticketNo}-submit-after-reason`,
-      'Submit as control was not visible after saving the violation reason.');
+  // After Update the page may already show the Submit as menu with Resolved listed.
+  // If the menu is not open, open it from the ticket row (or the ticket page).
+  let resolved = await findVisible(page, s => s.locator(RESOLVED_LINK), 1500);
+  if (!resolved) {
+    console.log(`${ticketNo}: reopening the Submit as dropdown.`);
+    const row = await relocateRow(page, ticketNo).catch(() => null);
+    const scope = row ? row.locator : page;
+    const submitText = scope.getByText(/^\s*Submit as:/i).filter({ visible: true }).first();
+    const found = await submitText.waitFor({ state: 'visible', timeout: 8000 })
+      .then(() => true).catch(() => false);
+    if (!found) {
+      await dumpDiagnostics(page, `${ticketNo} Submit as not visible after reason update`);
+      await fail(page, `${ticketNo}-submit-after-reason`,
+        'Submit as control was not visible after saving the violation reason.');
+    }
+    const submitBtn = submitText.locator(
+      'xpath=ancestor-or-self::*[self::button or @role="button" or contains(@class,"dropdown") or contains(@class,"btn")][1]'
+    );
+    const target = (await submitBtn.count()) ? submitBtn.first() : submitText;
+    const box = await target.boundingBox();
+    await target.click({
+      position: { x: Math.max((box?.width ?? 10) - 8, 1), y: Math.max((box?.height ?? 10) / 2, 1) }
+    });
+    resolved = await findVisible(page, s => s.locator(RESOLVED_LINK), 10000);
   }
-
-  const submitButton = submitText.locator(
-    'xpath=ancestor-or-self::*[self::button or @role="button" or contains(@class,"dropdown") or contains(@class,"btn")][1]'
-  );
-  const target = (await submitButton.count()) ? submitButton.first() : submitText;
-  const box = await target.boundingBox();
-  await target.click({
-    position: { x: Math.max((box?.width ?? 10) - 8, 1), y: Math.max((box?.height ?? 10) / 2, 1) }
-  });
-
-  const resolved = await findVisible(page, scope => scope.locator(RESOLVED_LINK), 10000);
   if (!resolved) {
     await dumpDiagnostics(page, `${ticketNo} Resolved option missing after reason update`);
     await fail(page, `${ticketNo}-resolved-after-reason`,
       'Resolved option did not appear after saving the violation reason.');
   }
   await resolved.loc.click();
+  console.log(`${ticketNo}: Resolved selected again after the reason update.`);
   await page.waitForTimeout(1000);
   await dismissSessionPopup(page);
 }
