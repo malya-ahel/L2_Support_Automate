@@ -1,0 +1,429 @@
+<!DOCTYPE html><html style="background:#fff"><head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="_csrf_parameter" content="_csrf"><meta name="_csrf_header" content="X-CSRF-TOKEN"><meta name="_csrf" content="C291NLvYeO8KW0V6NZNoczpc6_2AW7ItLyENC8Mi_OdBkV2UM19EUdnoHI4nanMbUL5cQ1hvxsW0booAGBhpPaUayoYn822n">
+        <title>Apollo Hospitals - ITSM</title>
+        <link rel="shortcut icon" href="/SapphireIMS/updatedImages/favicon.png">
+    <link rel="stylesheet" type="text/css" href="assets/css/main.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/perfect-scrollbar.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/responsive.min.css">
+    <style type="text/css"> 
+    .logForm .failedMsg.green p{
+        background:#06c56a;
+    }
+    .logForm .failedMsg.green{
+        border-color:#06c56a
+    }
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1; /* Sit on top */
+        padding-top: 100px; /* Location of the box */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgb(0,0,0); /* Fallback color */
+        background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    /* Modal Content */
+    .modal-content {
+        background-color: #fefefe;
+        margin: auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 60%;
+    }
+
+    /* The Close Button */
+    .close {
+        color: #aaaaaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: -22px;
+        margin-right: -10px;
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .container1 {
+        background-color: #fefefe;
+        display:flex;
+    }
+    .fixed {
+        background-color: #fefefe;
+
+    }
+    .flex-item {
+        background-color: #fefefe;
+        flex-grow: 1;
+    }
+    
+    .totpVerificationBlock {
+        margin-top: 25px;
+    }
+    .otpRow {
+        display: flex;
+        align-items: flex-end;
+        gap: 15px;
+        margin-top: 8px;
+        flex-wrap: nowrap;
+    }
+    .otpRow .otpGroupSet {
+        position: relative;
+        flex: 0 0 250px;
+        width: 250px;
+        margin: 0;
+        padding-top: 22px;
+    }
+    .otpRow .otpGroupSet .inputMaterial {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 30px;
+    }
+    .otpRow .otpGroupSet img {
+        position: absolute;
+        left: 0;
+        top: 30px;
+        width: 20px;
+        height: auto;
+    }
+    .otpRow .otpGroupSet label {
+        position: absolute;
+        left: 30px;
+        top: 30px;
+        color: #999;
+        font-size: 15px;
+        pointer-events: none;
+        transition: all 0.2s ease;
+    }
+    .otpRow .otpGroupSet .inputMaterial:focus ~ label,
+    .otpRow .otpGroupSet .inputMaterial:valid ~ label {
+        top: 0;
+        left: 0;
+        font-size: 12px;
+        color: #757575;
+    }
+    .otpRow .otpGroupSet .bar {
+        position: relative;
+        display: block;
+        width: 100%;
+    }
+    .otpRow .otpGroupSet .bar:before,
+    .otpRow .otpGroupSet .bar:after {
+        bottom: 0;
+    }
+    .verifyBtn {
+        flex: 0 0 auto;
+        padding: 8px 16px;
+        margin-bottom: 2px;
+        background: #28a745;
+        color: #fff;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .verifyBtn:hover {
+        background: #218838;
+    }
+    #otpMsg {
+        position: static !important;
+        float: none !important;
+        left: auto !important;
+        bottom: auto !important;
+        display: inline-block;
+        width: auto !important;
+        margin-top: 10px;
+    }
+    #otpMsg.successMsg {
+        color: #06c56a !important;
+    }
+    .otpGroupSet .bar.errorBar:before,
+    .otpGroupSet .bar.errorBar:after {
+        background: #e74c3c;
+        width: 50%;
+    }
+    </style>
+</head>
+<body style="background:#fff">
+    <form id="loginForm" name="loginForm" action="applicationLogin" method="post" onsubmit="return false" onload="reLoadLogin();">
+        <input type="hidden" name="sessionTimeOut" id="sessionTimeOut" value="">
+        <input type="hidden" id="loginCaptchaEnabled" value="false">
+        <input type="hidden" id="TOTP_URI" value="">
+        <input type="hidden" id="emailLinkValidateErrorMessage" value="">
+        <input type="hidden" name="_csrf" value="C291NLvYeO8KW0V6NZNoczpc6_2AW7ItLyENC8Mi_OdBkV2UM19EUdnoHI4nanMbUL5cQ1hvxsW0booAGBhpPaUayoYn822n">
+        <div class="loginWrapper">
+            <div class="logHead">
+                <div class="mainLog">
+					<div id="myModal" class="modal">
+            <!-- Modal content -->
+            <div class="modal-content">
+                <span class="close">×</span>
+                <div id="steps">
+                    <div class="profileBlock" id="stepFrst">
+                        <div class="userInfo">
+                            <div class="innerUserInfo">
+                                <div id="messagePopUpDiv" style="display:none;"></div>
+                                <div class="formElem">
+                                    <label>Login ID<sup>*</sup></label>
+                                    <input id="loginID" name="loginID" type="text" value="" maxlength="250" autocomplete="off">
+                                    <span id="loginIDErrorID" class="validationError errFld " style="display:none;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="logOutBlk">
+                            <p class="lastLogin">
+                                <a href="javascript:void(0)" class="saveBtn" onclick="checkLoginId()">Next</a>
+                                <a href="javascript:void(0)" class="cancelBtn" onclick="">Cancel</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="profileBlock" id="stepSec" style="display: none;">
+                        <div class="userInfo">
+                            <div class="innerUserInfo">
+                                <div class="formElem" style="width: 100%" id="secretPinDiv">
+                                    <label>Secret Pin <sup>*</sup></label>
+                                    <input id="secretPin" name="secretPin" type="password" value="" maxlength="250" autocomplete="off">
+                                    <span id="secretPinErrorID" class="validationError errFld" style="display:none;"></span>
+                                </div>
+
+                                <div class="formElem" style="width: 100%" id="secretQuestionDiv">
+                                    <label>Secret Question<sup>*</sup></label>
+                                    <select id="secretQuestion" name="secretQuestion" class="demo single" onchange="resetSecretAnswer(this.value)">
+                                        <option value="0" selected="selected">-- choose question --</option>
+
+                                    </select>
+                                    <span id="secretQuestionErrorID" class="validationError errFld" style="display:none;"></span>
+                                </div>
+                                <div class="formElem" style="width: 100%" id="secretAnswerDiv">
+                                    <label>Answer <sup>*</sup></label>
+                                    <input id="secretAnswer" name="secretAnswer" type="password" value="" maxlength="250" autocomplete="off">
+                                    <span id="secretAnswerErrorID" class="validationError errFld" style="display:none;"></span>
+                                </div>
+                                <div class="formElem" id="totpJCaptchaSrcDiv">
+                                    <img src="jcaptcha?captchaID=totpSecurity" id="totpJCaptchaSrc" border="0">&nbsp;
+                                    <img style="cursor:pointer" src="img/refresh.png" title="Refresh" onclick="changeCaptchaImageStandard(4)">
+                                </div>
+                                <div class="formElem" id="totpCaptchaDiv">
+                                    <label>Captcha<sup>*</sup></label>
+                                    <input id="totpCaptcha" name="loginIDCaptcha" type="text" value="" maxlength="250" autocomplete="off">
+                                    <span id="totpCaptchaErrorID" class="validationError errFld" style="display:none;"></span>
+                                    <input type="hidden" id="totpCaptchaID" value="totpSecurity">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="logOutBlk">
+                            <p class="lastLogin">
+                                <a href="javascript:void(0)" class="saveBtn" id="sButton">Next</a>
+                                <a href="javascript:void(0)" class="cancelBtn" onclick="cancelRedirection();">Cancel</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div id="processingResultDiv" class="profileBlock" align="center" style="display: none;">
+                        <img src="assets/images/load.gif">
+                    </div>
+                    
+                        
+                            <div id="validationResultDiv" style="display: none" align="center">
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                    <tbody><tr>
+                                        <td align="center" class="domains">
+                                            <span id="validationResult"></span>
+                                        </td>
+                                    </tr>
+                                </tbody></table>
+                            </div>
+                        
+                    
+                    
+                        
+                            <div id="cancelDiv" style="display: none" align="center">
+                                <div class="logOutBlk">
+                                    <input type="button" class="addbuttons saveBtn" value="OK" style="cursor: pointer;" onclick="cancelRedirection();">
+                                </div>
+                            </div>
+                        
+                    
+                    <div class="profileBlock" id="stepThree" style="display: none;">
+                        <div class="container1">
+                            <div class="fixed" style="width: 50%">
+                                <img src="" id="barcode" alt="red dot" width="100%">
+                            </div>
+                            <input type="hidden" name="totpType" id="totpType" value="">
+                            <div class="flex-item">
+                                <h1> Scan the QR Code</h1>
+                                <ul style="font-size: 15px;">
+                                    <li>Download Google Authenticator or Microsoft Authenticator
+                                        from Google Play Store or App Store
+                                    </li>
+                                    <li>Scan the provided code with the Google Authenticator or
+                                        Microsoft Authenticator app QR code reader,
+                                        which appeared on your mobile device
+                                    </li>
+                                </ul>
+                                <div class="totpVerificationBlock">
+                                    <div class="otpRow">
+                                        <div class="groupSet otpGroupSet">
+                                            <input class="inputMaterial" type="text" id="totpOtp" name="totpOtp" maxlength="6" autocomplete="off" required="">
+                                            <span class="highlight"></span>
+                                            <span class="bar"></span>
+                                            <label>Enter OTP Code</label>
+                                            <img src="assets/images/clockSec.png" alt="">
+                                        </div>
+                                        <button type="button" id="verifyOtpBtn" class="verifyBtn">Verify</button>
+                                    </div>
+                                    <span id="otpMsg" class="validationError errFld" style="display:none;"></span>
+                                    <input type="hidden" id="otpVerified" value="false">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="logOutBlk">
+                            <p class="lastLogin">
+                                <a href="javascript:void(0)" class="saveBtn" id="totpSave" style="pointer-events:none;opacity:0.5;">Save</a>
+                                <a href="javascript:void(0)" class="cancelBtn" id="totpCancel">Cancel</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                    <div class="logLeft">
+                        <div class="logoBlk">
+                            <img src="/SapphireIMS/assets/images/customer/sapphireims-logo2.png" alt="">
+                        </div>
+                        
+                        
+                        <ul>
+                            <li>Welcome to comprehensive IT Service Management portal.</li>
+                        </ul>
+                    </div>
+                        
+                    <div class="logForm ">
+                        <div id="errorMessageDiv" class="failedMsg" style="display: none">
+                            <p>
+                                
+                                    
+                                    
+                                
+                            </p>
+                        </div>
+                        <div class="innerForm">
+                            
+                                
+                                    
+                                    
+                                        <div class="centForm">
+                                           <div class="leftLoginBlk">
+                                               
+
+                                               
+                                                <div class="groupSet">
+                                                   <input class="inputMaterial" type="text" id="userName" name="userName" autocomplete="off" onkeydown="if(event.keyCode==13){ enterClickCount++; loginValidate();}" required="">
+                                                   <span class="highlight"></span>
+                                                   <span class="bar"></span>
+                                                   <label>Username</label>
+                                                   <img src="assets/images/user.png" alt="">
+                                                </div>
+                                               <input type="hidden" name="iVal" id="iVal">
+                                               <input type="hidden" name="sVal" id="sVal">
+                                               <input type="hidden" name="pVal" id="pVal" value="">
+                                               <input type="hidden" name="encodeU" id="encodeU" value="">
+                                                <div class="groupSet">      
+                                                   <input class="inputMaterial" type="password" id="password" name="password" autocomplete="off" onkeydown="if(event.keyCode==13){ enterClickCount++; loginValidate();}" required="">
+                                                   <span class="highlight"></span>
+                                                   <span class="bar"></span>
+                                                   <label>Password</label>
+                                                   <img src="assets/images/password.png" alt="">
+                                                </div>
+                                               <div class="groupSet" id="totpGroupSet" style="display:none">
+                                                   <input class="inputMaterial" type="password" id="totp" name="totp" autocomplete="off" required="">
+                                                   <span class="highlight"></span>
+                                                   <span class="bar"></span>
+                                                   <label>One Time Password</label>
+                                                   <img src="assets/images/clockSec.png" alt="">
+                                               </div>
+                                               
+                                           </div>
+                                           
+                                        </div>
+                                    
+                                
+                                
+                            
+                        </div>
+                        <div class="logFooter">
+                            <div class="centForm">
+                                
+                                    
+                                        
+                                        
+                                            <input type="button" class="mdl-button log-btn mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--accent" id="loginId" name="loginId" value="Login" onclick="enterClickCount++; loginValidate()" onkeydown="if(event.keyCode==13 || event.keyCode==32){ enterClickCount++; loginValidate();}">
+                                            </div>
+                                            <div class="footerActLink">
+                                                
+												 
+                                                    <a href="javascript:void(0)" class="reset" onclick="forgotPassword();" title="Forgot Password">Forgot Password</a>
+                                                
+                                                
+                                                
+                                                
+                                            </div>
+                                        
+                                    
+                                    
+                                
+                            </div>
+                          
+                        
+                            
+                                <p>SapphireIMS 2026. All Rights Reserved.<br>This portal is best viewed in Chrome, Firefox, IE 9 and above with 1366x768 resolution.</p>
+                            
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="loginPageDesign" value="1">
+    </form>
+<script type="text/javascript" src="assets/js/jquery.min.js"></script>
+<script type="text/javascript" src="assets/js/aes.min.js"></script>
+<script type="text/javascript" src="assets/js/pbkdf2.min.js"></script>
+<script type="text/javascript" src="assets/js/encodeUtil.min.js"></script>
+<script type="text/javascript" src="assets/js/loginPage.min.js"></script>
+<script type="text/javascript" src="assets/js/perfect-scrollbar.min.js"></script>
+
+
+
+    
+        <script type="text/javascript">
+
+            $(function(){
+
+                setTimeout(function(){
+                    if($("input:-internal-autofill-selected").length>0){
+                        $(document).trigger("click");
+                        $(".inputMaterial").siblings("label").css({"top":"-20px","font-size":"13px","color":"#757575","left":"0","font-family":"Roboto Medium"});
+                    }
+                },800);
+                $(document).on("click",".inputMaterial",function(){
+                    $(".inputMaterial").siblings("label").attr("style","");
+                });
+            });
+            $(document).trigger("click");
+
+        </script>
+    
+
+
+</body></html>

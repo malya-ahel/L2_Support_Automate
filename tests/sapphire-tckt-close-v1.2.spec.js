@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const fs = require('fs');
 
 const LOGIN_URL =
   process.env.ITSM_URL ||
@@ -10,6 +11,17 @@ const DRY_RUN = !CONFIRM_RESOLVE;
 
 // Safety cap: the most tickets one run will resolve
 const MAX_RESOLVE = parseInt(process.env.MAX_RESOLVE || '50', 10);
+
+// A ticket is closed only if it is Violated AND both "Submitted" and "Last updated"
+// are older than this many months.
+const AGE_MONTHS = parseInt(process.env.AGE_MONTHS || '3', 10);
+
+const CUTOFF = (() => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setMonth(d.getMonth() - AGE_MONTHS);
+  return d;
+})();
 
 // Ticket formats include SR-10-26-19426 and INC-12-26-00577.
 const TICKET_RE = /\b(?:SR|INC)-\d{2}-\d{2}-\d{5}\b/i;
@@ -37,14 +49,87 @@ test.describe.configure({ mode: 'serial', retries: 0 });
 /** Thrown when a ticket can't be acted on (for example, no Submit control). The run continues. */
 class SkipTicket extends Error {}
 
-/** True only for a real "Violated" SLA, not "Not Violated". */
+/** True only for a real "Violated" SLA; "Not Violated" rows are never selected. */
 function isViolated(text) {
   return /\bviolated\b/i.test(text.replace(/not\s+violated/gi, ''));
 }
 
-/** True only when the row explicitly identifies the SLA as "Not Violated". */
-function isNotViolated(text) {
-  return /\bnot\s+violated\b/i.test(text);
+const MONTH_INDEX = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+
+// A date as it may appear in a ticket row: 2026-09-08, 08/09/2026, 08-Sep-2026, Sep 08, 2026
+const DATE_TOKEN = String.raw`(\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{4}|\d{1,2}[- ][A-Za-z]{3,9}[- ,]+\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})`;
+
+// Labels in the ticket row. These match the expected UI wording; the dry run logs the
+// dates it reads so they can be checked before any ticket is closed.
+const SUBMITTED_RE = new RegExp(String.raw`Submitted(?:\s+(?:on|date|time))?\s*:?\s*` + DATE_TOKEN, 'i');
+const UPDATED_RE = new RegExp(String.raw`(?:Last\s*Updated|Updated\s*(?:on|date|time)?|Last\s*Modified)\s*:?\s*` + DATE_TOKEN, 'i');
+
+/** Converts a date from a ticket row to a local midnight Date, or null if it isn't recognised. */
+function parseTicketDate(token) {
+  if (!token) return null;
+  const t = token.trim();
+  let m;
+  if ((m = t.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/))) {
+    return new Date(+m[1], +m[2] - 1, +m[3]);
+  }
+  if ((m = t.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/))) {
+    // Day first (dd/mm/yyyy), the usual order in India
+    return new Date(+m[3], +m[2] - 1, +m[1]);
+  }
+  if ((m = t.match(/^(\d{1,2})[- ]([A-Za-z]{3,9})[- ,]+(\d{4})/))) {
+    const mon = MONTH_INDEX[m[2].slice(0, 3).toLowerCase()];
+    return mon === undefined ? null : new Date(+m[3], mon, +m[1]);
+  }
+  if ((m = t.match(/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})/))) {
+    const mon = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()];
+    return mon === undefined ? null : new Date(+m[3], mon, +m[2]);
+  }
+  return null;
+}
+
+/** Formats a Date as YYYY-MM-DD using local time (for logs). */
+function fmtDate(d) {
+  if (!d) return 'unknown';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * Reads a ticket row's SLA state and dates.
+ * eligible = Violated, and both Submitted and Last updated are before CUTOFF.
+ */
+// The list shows Last Updated as relative text, e.g. "42 Minutes ago" or "3 Months ago".
+// Matches single and combined units: "3 Hours ago", "12 Month & 14 Days ago", "1 Year & 2 Months ago"
+const RELATIVE_UPDATED_RE = /Last\s*Updated\s*:?\s*((?:\d+\s*(?:minute|hour|day|week|month|year)s?\s*(?:&|and|,)?\s*)+)ago/i;
+const UNIT_DAYS = { minute: 1 / 1440, hour: 1 / 24, day: 1, week: 7, month: 30, year: 365 };
+
+/** Age in days of a relative "Last Updated" value, or null if there is none. */
+function relativeUpdatedAgeDays(text) {
+  const m = text.match(RELATIVE_UPDATED_RE);
+  if (!m) return null;
+  let days = 0;
+  for (const part of m[1].matchAll(/(\d+)\s*(minute|hour|day|week|month|year)s?/gi)) {
+    days += parseInt(part[1], 10) * UNIT_DAYS[part[2].toLowerCase()];
+  }
+  return days;
+}
+
+/**
+ * Reads a ticket row's SLA state and dates.
+ * eligible = Violated, Submitted before CUTOFF, and Last updated before CUTOFF.
+ * A relative Last updated ("N Months ago") counts as old only when clearly past the
+ * cutoff (31 days per month), so a borderline "3 Months ago" is never closed.
+ */
+function describeRow(text) {
+  const submitted = parseTicketDate((text.match(SUBMITTED_RE) || [])[1]);
+  const updated = parseTicketDate((text.match(UPDATED_RE) || [])[1]);
+  const updatedAgeDays = relativeUpdatedAgeDays(text);
+  const violated = isViolated(text);
+  const submittedOld = !!submitted && submitted < CUTOFF;
+  const updatedOld = updated
+    ? updated < CUTOFF
+    : updatedAgeDays !== null && updatedAgeDays >= AGE_MONTHS * 31;
+  return { violated, submitted, updated, updatedAgeDays, eligible: violated && submittedOld && updatedOld };
 }
 
 /**
@@ -66,6 +151,14 @@ async function findVisible(page, build, timeout = 10000) {
   }
 }
 
+function intersectsViewport(box, viewport) {
+  return !!box &&
+    box.x < viewport.width &&
+    box.x + box.width > 0 &&
+    box.y < viewport.height &&
+    box.y + box.height > 0;
+}
+
 /**
  * Clicks an element by scrolling it into view and calling click() on it directly.
  * Used where Playwright's normal click waits on "outside of the viewport".
@@ -85,6 +178,17 @@ async function fail(page, name, message) {
 }
 
 /**
+ * Stops the run when the sign-in prompt is showing: saves a screenshot, closes the
+ * browser, and throws. The script never answers the prompt.
+ */
+async function stopForSignIn(page) {
+  await page.screenshot({ path: 'manual-session-sign-in-required.png', fullPage: true }).catch(() => {});
+  const url = page.url();
+  console.log('Sign-in prompt is showing. Run stopped and browser closed. Nothing was closed.');
+  throw new Error(`Sign-in prompt appeared; run stopped and browser closed. URL: ${url}. Screenshot: manual-session-sign-in-required.png`);
+}
+
+/**
  * Closes the "Already signed in" popup (Ok only, never Sign Out) if it is showing.
  */
 async function dismissSessionPopup(page) {
@@ -97,8 +201,29 @@ async function dismissSessionPopup(page) {
     const signInPrompt = await findVisible(page,
       s => s.getByText(/Do you want to Sign-In/i), 500);
     if (signInPrompt) {
-      await fail(page, 'manual-session-sign-in-required',
-        'A sign-in prompt appeared. Complete session verification manually; automation did not choose Yes or No.');
+      // The prompt can flash during page load. Re-check before stopping.
+      await page.waitForTimeout(2000);
+      const stillThere = await findVisible(page,
+        s => s.getByText(/Do you want to Sign-In/i), 500);
+      if (stillThere) {
+        const box = await stillThere.loc.boundingBox().catch(() => null);
+        const viewport = page.viewportSize() ||
+          await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+        if (intersectsViewport(box, viewport)) {
+          console.log('Sign-in match details:', {
+            frameUrl: stillThere.scope.url(),
+            frameName: stillThere.scope.name(),
+            box,
+          });
+          await stopForSignIn(page);
+        }
+        console.log('Ignoring off-screen sign-in text match:', {
+          frameUrl: stillThere.scope.url(),
+          box,
+        });
+      } else {
+        console.log('Sign-in prompt went away on re-check; continuing.');
+      }
     }
 
     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
@@ -187,8 +312,7 @@ async function getTicketRows(page) {
         rows: texts.map((t, i) => ({
           ticketNo: t.ticketNo,
           text: t.text,
-          violated: isViolated(t.text),
-          notViolated: isNotViolated(t.text),
+          ...describeRow(t.text),
           locator: marked.nth(i)
         }))
       };
@@ -197,37 +321,63 @@ async function getTicketRows(page) {
   return null;
 }
 
+/** Reads the total from the list header, e.g. "345 Ticket(s) in My Queue". Null if not found. */
+async function readListTotal(page) {
+  for (const frame of page.frames()) {
+    const text = await frame.evaluate(() => (document.body ? document.body.innerText : ''))
+      .catch(() => '');
+    const m = text.match(/(\d[\d,]*)\s+Ticket\(s\)/i);
+    if (m) return parseInt(m[1].replace(/,/g, ''), 10);
+  }
+  return null;
+}
+
 /** Advances to the next ticket-list page, failing rather than silently stopping if pagination is unknown. */
+/** Closes the Applied Filter panel if it is open, so it stops covering the ticket list. */
+async function closeFilterPanel(page) {
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.waitForTimeout(500);
+  const panelOpen = await findVisible(page,
+    s => s.locator('#filtersForm1 #public'), 1000);
+  if (panelOpen) {
+    console.log('Filter panel is still open; it may cover the ticket list.');
+  }
+}
+
 async function advanceToNextTicketPage(page, currentRows) {
+  await closeFilterPanel(page);
   await dismissSessionPopup(page);
   await waitForTicketListReady(page);
 
   const currentTicketNos = new Set(currentRows.map(row => row.ticketNo));
-  for (const frame of page.frames()) {
-    await frame.evaluate(() => {
-      const row = document.querySelector('[data-qa-row]');
-      let ancestor = row ? row.parentElement : null;
-      while (ancestor && ancestor !== document.body) {
-        const style = window.getComputedStyle(ancestor);
-        if (ancestor.scrollHeight > ancestor.clientHeight + 8 &&
-            /(auto|scroll)/i.test(style.overflowY)) {
-          ancestor.scrollTop = ancestor.scrollHeight;
-          return;
-        }
-        ancestor = ancestor.parentElement;
-      }
-      const scroller = document.scrollingElement || document.documentElement;
-      scroller.scrollTop = scroller.scrollHeight;
-    }).catch(() => {});
-  }
-  await page.waitForTimeout(500);
-  await dismissSessionPopup(page);
-  await waitForTicketListReady(page);
+  const lastRow = currentRows[currentRows.length - 1];
+  if (lastRow) await lastRow.locator.scrollIntoViewIfNeeded().catch(() => {});
+  const rowBox = lastRow ? await lastRow.locator.boundingBox().catch(() => null) : null;
+  const viewport = page.viewportSize() ||
+    await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  const wheelX = rowBox
+    ? Math.max(0, Math.min(viewport.width - 1, rowBox.x + Math.min(rowBox.width / 2, 120)))
+    : Math.floor(viewport.width / 2);
+  const wheelY = rowBox
+    ? Math.max(0, Math.min(viewport.height - 1, rowBox.y + rowBox.height / 2))
+    : Math.floor(viewport.height * 0.75);
+  await page.mouse.move(wheelX, wheelY);
 
-  const afterScroll = await getTicketRows(page);
-  if (afterScroll?.rows.some(row => !currentTicketNos.has(row.ticketNo))) {
-    console.log(`Scrolling loaded more tickets (${afterScroll.rows.length} ticket(s) found).`);
-    return true;
+  const scrollDeadline = Date.now() + 8000;
+  let wheelStep = 0;
+  while (Date.now() < scrollDeadline) {
+    const deltaY = wheelStep % 3 === 2
+      ? -Math.round(viewport.height * 0.2)
+      : Math.round(viewport.height * 0.65);
+    await page.mouse.wheel(0, deltaY);
+    wheelStep++;
+    await page.waitForTimeout(500);
+    await waitForTicketListReady(page);
+    const afterScroll = await getTicketRows(page);
+    if (afterScroll?.rows.some(row => !currentTicketNos.has(row.ticketNo))) {
+      console.log(`Wheel scrolling loaded more tickets (${afterScroll.rows.length} ticket(s) found).`);
+      return true;
+    }
   }
 
   const nextSelector = [
@@ -262,6 +412,14 @@ async function advanceToNextTicketPage(page, currentRows) {
   }
 
   if (!next) {
+    const total = await readListTotal(page);
+    console.log(`List header reports ${total ?? 'unknown'} ticket(s); ${currentRows.length} row(s) were read on this view.`);
+    try {
+      fs.writeFileSync('ticket-list-dump.html', await page.content());
+      console.log('Saved the ticket list HTML to ticket-list-dump.html');
+    } catch (err) {
+      console.log('Could not save ticket-list-dump.html: ' + err.message.split('\n')[0]);
+    }
     console.log('--- Ticket-list navigation diagnostics ---');
     for (const frame of page.frames()) {
       const details = await frame.evaluate(() => {
@@ -352,11 +510,12 @@ async function findStatusTrigger(rowLocator) {
 }
 
 /**
- * Picks the next non-violated ticket to handle.
+ * Picks the next eligible ticket to handle (violated, submitted and last updated over
+ * AGE_MONTHS ago). Other tickets are left alone and are not recorded as skipped.
  * Any eligible ticket without a visible Submit as control is marked handled and recorded in `skipped`.
  */
 async function nextTicketToResolve(rows, handled, skipped) {
-  const pending = rows.filter(r => r.notViolated && !handled.has(r.ticketNo));
+  const pending = rows.filter(r => r.eligible && !handled.has(r.ticketNo));
 
   for (const r of pending) {
     await r.locator.scrollIntoViewIfNeeded().catch(() => {});
@@ -1089,8 +1248,7 @@ async function openMyOpenRequests(page) {
   await page.waitForTimeout(3000);
 }
 
-test('Resolve non-violated tickets only', async ({ page }) => {
-  test.setTimeout(1200000); // up to 20 minutes for a full list
+async function runResolution(page) {
   if (!PASSWORD) throw new Error('Please set the ITSM_PASS environment variable');
 
   // 1. Login
@@ -1127,12 +1285,14 @@ test('Resolve non-violated tickets only', async ({ page }) => {
   // 3. Select "My Open Request"
   await openMyOpenRequests(page);
 
-  // 4. Resolve only non-violated tickets, one at a time.
+  // 4. Resolve only violated tickets whose Submitted and Last updated dates are both
+  //    older than AGE_MONTHS, one at a time.
   //    The list is re-read before each ticket because it changes after each close.
   const handled = new Set();
   const skipped = [];
   let resolvedCount = 0;
 
+  console.log(`Age rule: Submitted and Last updated must be before ${fmtDate(CUTOFF)} (${AGE_MONTHS} months ago).`);
   console.log(`Ticket resolution limit: ${MAX_RESOLVE} successfully closed ticket(s).`);
   while (resolvedCount < MAX_RESOLVE) {
     const found = await getTicketRows(page);
@@ -1141,12 +1301,23 @@ test('Resolve non-violated tickets only', async ({ page }) => {
       break;
     }
 
-    const nonViolatedCount = found.rows.filter(row => row.notViolated).length;
-    const ignoredCount = found.rows.length - nonViolatedCount;
+    const eligibleCount = found.rows.filter(row => row.eligible).length;
     console.log(
-      `Fetched ${found.rows.length} open ticket(s): ${nonViolatedCount} non-violated, ` +
-      `${ignoredCount} not explicitly non-violated (ignored).`
+      `Fetched ${found.rows.length} open ticket(s): ${eligibleCount} eligible, ` +
+      `${found.rows.length - eligibleCount} ignored.`
     );
+    for (const row of found.rows) {
+      const updatedText = row.updated ? fmtDate(row.updated)
+        : row.updatedAgeDays === null ? 'unreadable'
+        : Math.round(row.updatedAgeDays) + ' days ago';
+      console.log(`  row ${row.ticketNo}: violated=${row.violated} submitted=${fmtDate(row.submitted)} ` +
+        `last-updated=${updatedText} eligible=${row.eligible}`);
+    }
+    const unreadable = found.rows.filter(row => row.violated && (!row.submitted ||
+      (!row.updated && row.updatedAgeDays === null))).length;
+    if (unreadable) {
+      console.log(`WARNING: ${unreadable} violated ticket(s) had no readable Submitted or Last updated date and were ignored.`);
+    }
 
     const next = await nextTicketToResolve(found.rows, handled, skipped);
     if (!next) {
@@ -1156,7 +1327,10 @@ test('Resolve non-violated tickets only', async ({ page }) => {
     }
 
     handled.add(next.ticketNo);
-    console.log(`Ticket ${handled.size}: ${next.ticketNo} (${next.violated ? 'violated' : 'not violated'})`);
+    console.log(
+      `Ticket ${handled.size}: ${next.ticketNo} (violated, submitted ${fmtDate(next.submitted)}, ` +
+      `last updated ${next.updated ? fmtDate(next.updated) : `about ${Math.round(next.updatedAgeDays)} days ago`})`
+    );
 
     try {
       if (await resolveFromList(page, next)) resolvedCount++;
@@ -1183,5 +1357,27 @@ test('Resolve non-violated tickets only', async ({ page }) => {
   if (!DRY_RUN && skipped.length) {
     await fail(page, 'tickets-skipped',
       `${skipped.length} ticket(s) could not be resolved: ${skipped.join(', ')}`);
+  }
+}
+
+/** Closes every browser session opened by this run. The script does not log out of ITSM. */
+async function endSession(page, context, browser) {
+  try {
+    for (const c of browser.contexts()) {
+      await c.close().catch(() => {});
+    }
+    await browser.close().catch(() => {});
+    console.log('All browser sessions closed.');
+  } catch (err) {
+    console.log('Browser close failed: ' + err.message.split('\n')[0]);
+  }
+}
+
+test('Resolve violated tickets older than AGE_MONTHS', async ({ page, context, browser }) => {
+  test.setTimeout(1200000); // up to 20 minutes for a full list
+  try {
+    await runResolution(page);
+  } finally {
+    await endSession(page, context, browser);
   }
 });
