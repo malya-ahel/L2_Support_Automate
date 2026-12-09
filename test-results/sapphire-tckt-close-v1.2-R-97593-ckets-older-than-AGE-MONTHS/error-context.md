@@ -7,217 +7,217 @@
 # Test info
 
 - Name: sapphire-tckt-close-v1.2.spec.js >> Resolve violated tickets older than AGE_MONTHS
-- Location: tests\sapphire-tckt-close-v1.2.spec.js:1417:1
+- Location: tests\sapphire-tckt-close-v1.2.spec.js:1450:1
 
 # Error details
 
 ```
-Error: mouse.move: Target page, context or browser has been closed
+Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png
 ```
 
 # Test source
 
 ```ts
-  269 |       await fail(page, 'ticket-list-loading',
-  270 |         'The ticket-list loading overlay remained visible; pagination was not attempted.');
-  271 |     }
-  272 |   }
-  273 | }
-  274 | 
-  275 | /**
-  276 |  * Finds one entry per ticket in the list, in whichever frame holds it.
-  277 |  * Each entry is limited to that ticket's row.
-  278 |  */
-  279 | async function getTicketRows(page) {
-  280 |   for (const frame of page.frames()) {
-  281 |     const texts = await frame.evaluate((reSrc) => {
-  282 |       const norm = s => (s || '').replace(/[\u2010-\u2015\u2212]/g, '-');
-  283 |       const countIn = el => (norm(el.textContent).match(new RegExp(reSrc, 'gi')) || []).length;
-  284 | 
-  285 |       document.querySelectorAll('[data-qa-row]')
-  286 |         .forEach(e => e.removeAttribute('data-qa-row'));
-  287 | 
-  288 |       const results = [];
-  289 |       const seen = new Set();
-  290 | 
-  291 |       document.querySelectorAll('body *').forEach(el => {
-  292 |         if (!new RegExp(reSrc, 'i').test(norm(el.textContent))) return;
-  293 |         if (Array.from(el.children).some(c => countIn(c) > 0)) return;
-  294 | 
-  295 |         let row = el;
-  296 |         while (row.parentElement && countIn(row.parentElement) === 1) {
-  297 |           row = row.parentElement;
-  298 |         }
-  299 |         if (seen.has(row) || row.getClientRects().length === 0) return;
-  300 | 
-  301 |         seen.add(row);
-  302 |         const ticketNo = (norm(el.textContent).match(new RegExp(reSrc, 'i')) || [])[0];
-  303 |         row.setAttribute('data-qa-row', String(results.length));
-  304 |         results.push({
-  305 |           ticketNo,
-  306 |           text: norm(row.textContent).replace(/\s+/g, ' ').trim().slice(0, 3000)
-  307 |         });
-  308 |       });
-  309 | 
-  310 |       return results;
-  311 |     }, TICKET_RE.source).catch(() => []);
-  312 | 
-  313 |     if (texts.length) {
-  314 |       const marked = frame.locator('[data-qa-row]');
-  315 |       return {
-  316 |         frame,
-  317 |         rows: texts.map((t, i) => ({
-  318 |           ticketNo: t.ticketNo,
-  319 |           text: t.text,
-  320 |           ...describeRow(t.text),
-  321 |           locator: marked.nth(i)
-  322 |         }))
-  323 |       };
-  324 |     }
-  325 |   }
-  326 |   return null;
-  327 | }
-  328 | 
-  329 | /** Reads the total from the list header, e.g. "345 Ticket(s) in My Queue". Null if not found. */
-  330 | async function readListTotal(page) {
-  331 |   for (const frame of page.frames()) {
-  332 |     const text = await frame.evaluate(() => (document.body ? document.body.innerText : ''))
-  333 |       .catch(() => '');
-  334 |     const m = text.match(/(\d[\d,]*)\s+Ticket\(s\)/i);
-  335 |     if (m) return parseInt(m[1].replace(/,/g, ''), 10);
-  336 |   }
-  337 |   return null;
-  338 | }
-  339 | 
-  340 | /** Advances to the next ticket-list page, failing rather than silently stopping if pagination is unknown. */
-  341 | /** Closes the Applied Filter panel if it is open, so it stops covering the ticket list. */
-  342 | async function closeFilterPanel(page) {
-  343 |   await page.keyboard.press('Escape').catch(() => {});
-  344 |   await page.waitForTimeout(500);
-  345 |   const panelOpen = await findVisible(page,
-  346 |     s => s.locator('#filtersForm1 #public'), 1000);
-  347 |   if (panelOpen) {
-  348 |     console.log('Filter panel is still open; it may cover the ticket list.');
-  349 |   }
-  350 | }
-  351 | 
-  352 | async function advanceToNextTicketPage(page, currentRows) {
-  353 |   await closeFilterPanel(page);
-  354 |   await dismissSessionPopup(page);
-  355 |   await waitForTicketListReady(page);
-  356 | 
-  357 |   const currentTicketNos = new Set(currentRows.map(row => row.ticketNo));
-  358 |   const lastRow = currentRows[currentRows.length - 1];
-  359 |   if (lastRow) await lastRow.locator.scrollIntoViewIfNeeded().catch(() => {});
-  360 |   const rowBox = lastRow ? await lastRow.locator.boundingBox().catch(() => null) : null;
-  361 |   const viewport = page.viewportSize() ||
-  362 |     await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
-  363 |   const wheelX = rowBox
-  364 |     ? Math.max(0, Math.min(viewport.width - 1, rowBox.x + Math.min(rowBox.width / 2, 120)))
-  365 |     : Math.floor(viewport.width / 2);
-  366 |   const wheelY = rowBox
-  367 |     ? Math.max(0, Math.min(viewport.height - 1, rowBox.y + rowBox.height / 2))
-  368 |     : Math.floor(viewport.height * 0.75);
-> 369 |   await page.mouse.move(wheelX, wheelY);
-      |                    ^ Error: mouse.move: Target page, context or browser has been closed
-  370 | 
-  371 |   // Scroll the page and every scrollable list to the bottom, then wait for rows to render.
-  372 |   // Retry several times: the list loads its rows lazily as it scrolls.
-  373 |   for (let attempt = 1; attempt <= 8; attempt++) {
-  374 |     for (const frame of page.frames()) {
-  375 |       await frame.evaluate(() => {
-  376 |         const scroller = document.scrollingElement || document.documentElement;
-  377 |         scroller.scrollTop = scroller.scrollHeight;
-  378 |         document.querySelectorAll('body *').forEach(el => {
-  379 |           if (el.scrollHeight > el.clientHeight + 8 && /(auto|scroll)/i.test(getComputedStyle(el).overflowY)) {
-  380 |             el.scrollTop = el.scrollHeight;
-  381 |           }
-  382 |         });
-  383 |       }).catch(() => {});
-  384 |     }
-  385 |     await page.waitForTimeout(2500);
-  386 |     await waitForTicketListReady(page);
-  387 |     const afterScroll = await getTicketRows(page);
-  388 |     if (afterScroll?.rows.some(row => !currentTicketNos.has(row.ticketNo))) {
-  389 |       console.log(`Scrolling loaded more tickets (attempt ${attempt}, ${afterScroll.rows.length} ticket(s) found).`);
-  390 |       return true;
-  391 |     }
-  392 |     console.log(`Scroll attempt ${attempt}: no new tickets yet.`);
-  393 |   }
-  394 | 
-  395 |   const nextSelector = [
-  396 |     'a[aria-label*="next" i]',
-  397 |     'button[aria-label*="next" i]',
-  398 |     '[role="button"][aria-label*="next" i]',
-  399 |     'a[title*="next" i]',
-  400 |     'button[title*="next" i]',
-  401 |     'input[title*="next" i]',
-  402 |     '[role="button"][title*="next" i]',
-  403 |     'a[rel="next" i]',
-  404 |     'a[id*="next" i]',
-  405 |     'button[id*="next" i]',
-  406 |     '[class*="pagination" i] [class*="next" i]',
-  407 |     '[class*="pager" i] [class*="next" i]',
-  408 |     'a:has-text("Next")',
-  409 |     'button:has-text("Next")'
-  410 |   ].join(',');
-  411 | 
-  412 |   let next = null;
-  413 |   for (const frame of page.frames()) {
-  414 |     const candidates = frame.locator(nextSelector).filter({ visible: true });
-  415 |     const count = await candidates.count().catch(() => 0);
-  416 |     for (let i = 0; i < count; i++) {
-  417 |       const loc = candidates.nth(i);
-  418 |       if (await loc.isVisible().catch(() => false)) {
-  419 |         next = { loc };
-  420 |         break;
-  421 |       }
-  422 |     }
-  423 |     if (next) break;
-  424 |   }
-  425 | 
-  426 |   if (!next) {
-  427 |     const total = await readListTotal(page);
-  428 |     console.log(`List header reports ${total ?? 'unknown'} ticket(s); ${currentRows.length} row(s) were read on this view.`);
-  429 |     try {
-  430 |       fs.writeFileSync('ticket-list-dump.html', await page.content());
-  431 |       console.log('Saved the ticket list HTML to ticket-list-dump.html');
-  432 |     } catch (err) {
-  433 |       console.log('Could not save ticket-list-dump.html: ' + err.message.split('\n')[0]);
-  434 |     }
-  435 |     console.log('--- Ticket-list navigation diagnostics ---');
-  436 |     for (const frame of page.frames()) {
-  437 |       const details = await frame.evaluate(() => {
-  438 |         const visible = el => el.getClientRects().length > 0;
-  439 |         const scrollContainers = Array.from(document.querySelectorAll('body *'))
-  440 |           .filter(el => el.scrollHeight > el.clientHeight + 8)
-  441 |           .slice(0, 20)
-  442 |           .map(el => ({
-  443 |             tag: el.tagName,
-  444 |             id: el.id,
-  445 |             className: String(el.className || '').slice(0, 100),
-  446 |             scrollTop: el.scrollTop,
-  447 |             scrollHeight: el.scrollHeight,
-  448 |             clientHeight: el.clientHeight
-  449 |           }));
-  450 |         const controls = Array.from(document.querySelectorAll(
-  451 |           'a, button, [role="button"], input[type="button"], input[type="submit"]'
-  452 |         )).filter(el => visible(el) && !el.closest('[data-qa-row]'))
-  453 |           .slice(-40)
-  454 |           .map(el => ({
-  455 |             tag: el.tagName,
-  456 |             id: el.id,
-  457 |             className: String(el.className || '').slice(0, 100),
-  458 |             title: el.getAttribute('title'),
-  459 |             ariaLabel: el.getAttribute('aria-label'),
-  460 |             rel: el.getAttribute('rel'),
-  461 |             text: (el.innerText || el.value || '').trim().slice(0, 50)
-  462 |           }));
-  463 |         return { scrollContainers, controls };
-  464 |       }).catch(() => null);
-  465 |       if (details) console.log(`Frame ${frame.url()}: ${JSON.stringify(details)}`);
-  466 |     }
-  467 |     console.log('--- end navigation diagnostics ---');
-  468 |     await fail(page, 'ticket-next-page-not-found',
-  469 |       'Could not find the ticket list Next-page control. Remaining pages were not checked.');
+  77  |     // Day first (dd/mm/yyyy), the usual order in India
+  78  |     return new Date(+m[3], +m[2] - 1, +m[1]);
+  79  |   }
+  80  |   if ((m = t.match(/^(\d{1,2})[- ]([A-Za-z]{3,9})[- ,]+(\d{4})/))) {
+  81  |     const mon = MONTH_INDEX[m[2].slice(0, 3).toLowerCase()];
+  82  |     return mon === undefined ? null : new Date(+m[3], mon, +m[1]);
+  83  |   }
+  84  |   if ((m = t.match(/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})/))) {
+  85  |     const mon = MONTH_INDEX[m[1].slice(0, 3).toLowerCase()];
+  86  |     return mon === undefined ? null : new Date(+m[3], mon, +m[2]);
+  87  |   }
+  88  |   return null;
+  89  | }
+  90  | 
+  91  | /** Formats a Date as YYYY-MM-DD using local time (for logs). */
+  92  | function fmtDate(d) {
+  93  |   if (!d) return 'unknown';
+  94  |   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  95  | }
+  96  | 
+  97  | /**
+  98  |  * Reads a ticket row's SLA state and dates.
+  99  |  * eligible = Violated, and both Submitted and Last updated are before CUTOFF.
+  100 |  */
+  101 | // The list shows Last Updated as relative text, e.g. "42 Minutes ago" or "3 Months ago".
+  102 | // Matches single and combined units: "3 Hours ago", "12 Month & 14 Days ago", "1 Year & 2 Months ago"
+  103 | const RELATIVE_UPDATED_RE = /Last\s*Updated\s*:?\s*((?:\d+\s*(?:minute|hour|day|week|month|year)s?\s*(?:&|and|,)?\s*)+)ago/i;
+  104 | const UNIT_DAYS = { minute: 1 / 1440, hour: 1 / 24, day: 1, week: 7, month: 30, year: 365 };
+  105 | 
+  106 | /** Age in days of a relative "Last Updated" value, or null if there is none. */
+  107 | function relativeUpdatedAgeDays(text) {
+  108 |   const m = text.match(RELATIVE_UPDATED_RE);
+  109 |   if (!m) return null;
+  110 |   let days = 0;
+  111 |   for (const part of m[1].matchAll(/(\d+)\s*(minute|hour|day|week|month|year)s?/gi)) {
+  112 |     days += parseInt(part[1], 10) * UNIT_DAYS[part[2].toLowerCase()];
+  113 |   }
+  114 |   return days;
+  115 | }
+  116 | 
+  117 | /**
+  118 |  * Reads a ticket row's SLA state and dates.
+  119 |  * eligible = Violated, Submitted before CUTOFF, and Last updated before CUTOFF.
+  120 |  * A relative Last updated ("N Months ago") counts as old only when clearly past the
+  121 |  * cutoff (31 days per month), so a borderline "3 Months ago" is never closed.
+  122 |  */
+  123 | function describeRow(text) {
+  124 |   const submitted = parseTicketDate((text.match(SUBMITTED_RE) || [])[1]);
+  125 |   const updated = parseTicketDate((text.match(UPDATED_RE) || [])[1]);
+  126 |   const updatedAgeDays = relativeUpdatedAgeDays(text);
+  127 |   const violated = isViolated(text);
+  128 |   const submittedOld = !!submitted && submitted < CUTOFF;
+  129 |   const updatedOld = updated
+  130 |     ? updated < CUTOFF
+  131 |     : updatedAgeDays !== null && updatedAgeDays >= AGE_MONTHS * 31;
+  132 |   return { violated, submitted, updated, updatedAgeDays, eligible: violated && submittedOld && updatedOld };
+  133 | }
+  134 | 
+  135 | /**
+  136 |  * Finds the first visible match for `build` in the main page or any frame.
+  137 |  * Polls until found or the timeout expires. Returns { scope, loc } or null.
+  138 |  * `build` receives a Page or Frame and must return a Locator.
+  139 |  */
+  140 | async function findVisible(page, build, timeout = 10000) {
+  141 |   const deadline = Date.now() + timeout;
+  142 |   while (true) {
+  143 |     for (const scope of page.frames()) {
+  144 |       const loc = build(scope).filter({ visible: true }).first();
+  145 |       if (await loc.isVisible().catch(() => false)) {
+  146 |         return { scope, loc };
+  147 |       }
+  148 |     }
+  149 |     if (Date.now() >= deadline) return null;
+  150 |     await page.waitForTimeout(250);
+  151 |   }
+  152 | }
+  153 | 
+  154 | function intersectsViewport(box, viewport) {
+  155 |   return !!box &&
+  156 |     box.x < viewport.width &&
+  157 |     box.x + box.width > 0 &&
+  158 |     box.y < viewport.height &&
+  159 |     box.y + box.height > 0;
+  160 | }
+  161 | 
+  162 | /**
+  163 |  * Clicks an element by scrolling it into view and calling click() on it directly.
+  164 |  * Used where Playwright's normal click waits on "outside of the viewport".
+  165 |  */
+  166 | async function clickByScript(loc) {
+  167 |   await loc.evaluate(el => {
+  168 |     el.scrollIntoView({ block: 'center', inline: 'center' });
+  169 |     el.click();
+  170 |   });
+  171 | }
+  172 | 
+  173 | /** Saves a screenshot and throws a readable error. */
+  174 | async function fail(page, name, message) {
+  175 |   const file = `${name}.png`;
+  176 |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});
+> 177 |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);
+      |         ^ Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png
+  178 | }
+  179 | 
+  180 | /**
+  181 |  * Stops the run when the sign-in prompt is showing: saves a screenshot, closes the
+  182 |  * browser, and throws. The script never answers the prompt.
+  183 |  */
+  184 | async function stopForSignIn(page) {
+  185 |   await page.screenshot({ path: 'manual-session-sign-in-required.png', fullPage: true }).catch(() => {});
+  186 |   const url = page.url();
+  187 |   console.log('Sign-in prompt is showing. Run stopped and browser closed. Nothing was closed.');
+  188 |   throw new Error(`Sign-in prompt appeared; run stopped and browser closed. URL: ${url}. Screenshot: manual-session-sign-in-required.png`);
+  189 | }
+  190 | 
+  191 | /**
+  192 |  * Closes the "Already signed in" popup (Ok only, never Sign Out) if it is showing.
+  193 |  */
+  194 | async function dismissSessionPopup(page) {
+  195 |   if (/\/ITSM\/setSessionData\.do/i.test(page.url())) {
+  196 |     await fail(page, 'manual-security-verification-required',
+  197 |       'The session redirected to Security Details. Complete any required account verification manually before rerunning.');
+  198 |   }
+  199 | 
+  200 |   for (let attempt = 0; attempt < 25; attempt++) {
+  201 |     const signInPrompt = await findVisible(page,
+  202 |       s => s.getByText(/Do you want to Sign-In/i), 500);
+  203 |     if (signInPrompt) {
+  204 |       // The prompt can flash during page load. Re-check before stopping.
+  205 |       await page.waitForTimeout(2000);
+  206 |       const stillThere = await findVisible(page,
+  207 |         s => s.getByText(/Do you want to Sign-In/i), 500);
+  208 |       if (stillThere) {
+  209 |         const box = await stillThere.loc.boundingBox().catch(() => null);
+  210 |         const viewport = page.viewportSize() ||
+  211 |           await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  212 |         if (intersectsViewport(box, viewport)) {
+  213 |           console.log('Sign-in match details:', {
+  214 |             frameUrl: stillThere.scope.url(),
+  215 |             frameName: stillThere.scope.name(),
+  216 |             box,
+  217 |           });
+  218 |           await stopForSignIn(page);
+  219 |         }
+  220 |         console.log('Ignoring off-screen sign-in text match:', {
+  221 |           frameUrl: stillThere.scope.url(),
+  222 |           box,
+  223 |         });
+  224 |       } else {
+  225 |         console.log('Sign-in prompt went away on re-check; continuing.');
+  226 |       }
+  227 |     }
+  228 | 
+  229 |     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
+  230 |     if (!popup) return;
+  231 | 
+  232 |     const popupText = await popup.loc.evaluate(el => (el.innerText || el.textContent || '').trim().slice(0, 200)).catch(() => '');
+  233 |     console.log(`Dismissing the "Already signed in" popup with Ok (attempt ${attempt + 1}). Popup text: ${JSON.stringify(popupText)}`);
+  234 |     const ok = await findVisible(page, s =>
+  235 |       s.getByRole('button', { name: /^\s*ok\s*$/i })
+  236 |         .or(s.getByText(/^\s*Ok\s*$/)),
+  237 |       3000
+  238 |     );
+  239 |     if (!ok) {
+  240 |       await fail(page, 'already-signed-in-popup',
+  241 |         'The "Already signed in" popup appeared, but its Ok button was not found.');
+  242 |     }
+  243 |     // A real mouse click first; the script-level click doesn't always trigger the page handler.
+  244 |     try {
+  245 |       await ok.loc.click({ timeout: 3000 });
+  246 |     } catch (err) {
+  247 |       await clickByScript(ok.loc);
+  248 |     }
+  249 |     await page.waitForTimeout(1500);
+  250 |     // If the popup is still showing, focus its Ok button and press Enter.
+  251 |     if (await findVisible(page, s => s.getByText(/Already signed in/i), 500)) {
+  252 |       console.log('Popup still showing; focusing Ok and pressing Enter.');
+  253 |       await ok.loc.focus().catch(() => {});
+  254 |       await page.keyboard.press('Enter').catch(() => {});
+  255 |       await page.waitForTimeout(1500);
+  256 |     }
+  257 |   }
+  258 | 
+  259 |   const promptRemains = await findVisible(page,
+  260 |     s => s.getByText(/Do you want to Sign-In|Already signed in/i), 1000);
+  261 |   if (promptRemains) {
+  262 |     // Still showing after all attempts: give the operator up to 2 minutes to click Ok in the browser.
+  263 |     // Sign Out is never clicked by this script.
+  264 |     console.log('Popup did not clear by itself. Click Ok on it in the browser window (not Sign Out). Waiting up to 2 minutes...');
+  265 |     const pauseDeadline = Date.now() + 120000;
+  266 |     while (Date.now() < pauseDeadline) {
+  267 |       await page.waitForTimeout(2000);
+  268 |       if (!(await findVisible(page, s => s.getByText(/Already signed in/i), 500))) {
+  269 |         console.log('Popup cleared; continuing.');
+  270 |         return;
+  271 |       }
+  272 |     }
+  273 |     try {
+  274 |       const remaining = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
+  275 |       if (remaining) {
+  276 |         const html = await remaining.loc.evaluate(el => el.outerHTML.slice(0, 3000)).catch(() => '');
+  277 |         fs.writeFileSync('session-popup-dump.html', html);
 ```

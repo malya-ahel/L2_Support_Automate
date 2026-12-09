@@ -4,7 +4,7 @@ const fs = require('fs');
 const LOGIN_URL =
   process.env.ITSM_URL ||
   'https://itsmhd.apollohospitals.com/SapphireIMS/LoginPage.do';
-const USERNAME = process.env.ITSM_USER || '1500298';
+const USERNAME = process.env.ITSM_USER || '1236562';
 const PASSWORD = process.env.ITSM_PASS;
 const CONFIRM_RESOLVE = process.env.CONFIRM_RESOLVE === 'yes';
 const DRY_RUN = !CONFIRM_RESOLVE;
@@ -197,7 +197,7 @@ async function dismissSessionPopup(page) {
       'The session redirected to Security Details. Complete any required account verification manually before rerunning.');
   }
 
-  for (let attempt = 0; attempt < 8; attempt++) {
+  for (let attempt = 0; attempt < 25; attempt++) {
     const signInPrompt = await findVisible(page,
       s => s.getByText(/Do you want to Sign-In/i), 500);
     if (signInPrompt) {
@@ -229,7 +229,8 @@ async function dismissSessionPopup(page) {
     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
     if (!popup) return;
 
-    console.log('Dismissing the "Already signed in" popup with Ok.');
+    const popupText = await popup.loc.evaluate(el => (el.innerText || el.textContent || '').trim().slice(0, 200)).catch(() => '');
+    console.log(`Dismissing the "Already signed in" popup with Ok (attempt ${attempt + 1}). Popup text: ${JSON.stringify(popupText)}`);
     const ok = await findVisible(page, s =>
       s.getByRole('button', { name: /^\s*ok\s*$/i })
         .or(s.getByText(/^\s*Ok\s*$/)),
@@ -246,11 +247,37 @@ async function dismissSessionPopup(page) {
       await clickByScript(ok.loc);
     }
     await page.waitForTimeout(1500);
+    // If the popup is still showing, focus its Ok button and press Enter.
+    if (await findVisible(page, s => s.getByText(/Already signed in/i), 500)) {
+      console.log('Popup still showing; focusing Ok and pressing Enter.');
+      await ok.loc.focus().catch(() => {});
+      await page.keyboard.press('Enter').catch(() => {});
+      await page.waitForTimeout(1500);
+    }
   }
 
   const promptRemains = await findVisible(page,
     s => s.getByText(/Do you want to Sign-In|Already signed in/i), 1000);
   if (promptRemains) {
+    // Still showing after all attempts: give the operator up to 2 minutes to click Ok in the browser.
+    // Sign Out is never clicked by this script.
+    console.log('Popup did not clear by itself. Click Ok on it in the browser window (not Sign Out). Waiting up to 2 minutes...');
+    const pauseDeadline = Date.now() + 120000;
+    while (Date.now() < pauseDeadline) {
+      await page.waitForTimeout(2000);
+      if (!(await findVisible(page, s => s.getByText(/Already signed in/i), 500))) {
+        console.log('Popup cleared; continuing.');
+        return;
+      }
+    }
+    try {
+      const remaining = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
+      if (remaining) {
+        const html = await remaining.loc.evaluate(el => el.outerHTML.slice(0, 3000)).catch(() => '');
+        fs.writeFileSync('session-popup-dump.html', html);
+        console.log('Saved the popup HTML to session-popup-dump.html');
+      }
+    } catch (err) { /* ignore */ }
     await fail(page, 'session-popup-not-dismissed',
       'The session popup remained visible after repeated attempts to dismiss it.');
   }
@@ -342,10 +369,16 @@ async function readListTotal(page) {
 async function closeFilterPanel(page) {
   await page.keyboard.press('Escape').catch(() => {});
   await page.waitForTimeout(500);
-  const panelOpen = await findVisible(page,
-    s => s.locator('#filtersForm1 #public'), 1000);
-  if (panelOpen) {
-    console.log('Filter panel is still open; it may cover the ticket list.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const panelOpen = await findVisible(page, s => s.locator('#filtersForm1 #public'), 1000);
+    if (!panelOpen) return;
+    console.log('Filter panel is still open; clicking the Applied Filter label to close it.');
+    // The panel opens from the "My Open Request" label, so clicking that label again closes it.
+    const trigger = await findVisible(page, s => s.getByText(/^\s*My Open Request\s*$/i), 2000);
+    if (trigger) {
+      await trigger.loc.click().catch(() => {});
+    }
+    await page.waitForTimeout(800);
   }
 }
 

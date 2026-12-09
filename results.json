@@ -97,25 +97,25 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 486998,
+                  "duration": 154736,
                   "error": {
-                    "message": "Error: mouse.move: Target page, context or browser has been closed",
-                    "stack": "Error: mouse.move: Target page, context or browser has been closed\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:369:20)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1365:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1420:5",
+                    "message": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png",
+                    "stack": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:501:5)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1398:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1453:5",
                     "location": {
                       "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                      "column": 20,
-                      "line": 369
+                      "column": 9,
+                      "line": 177
                     },
-                    "snippet": "\u001b[0m \u001b[90m 367 |\u001b[39m     \u001b[33m?\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmin(viewport\u001b[33m.\u001b[39mheight \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m\u001b[33m,\u001b[39m rowBox\u001b[33m.\u001b[39my \u001b[33m+\u001b[39m rowBox\u001b[33m.\u001b[39mheight \u001b[33m/\u001b[39m \u001b[35m2\u001b[39m))\n \u001b[90m 368 |\u001b[39m     \u001b[33m:\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mfloor(viewport\u001b[33m.\u001b[39mheight \u001b[33m*\u001b[39m \u001b[35m0.75\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 369 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mmouse\u001b[33m.\u001b[39mmove(wheelX\u001b[33m,\u001b[39m wheelY)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 370 |\u001b[39m\n \u001b[90m 371 |\u001b[39m   \u001b[90m// Scroll the page and every scrollable list to the bottom, then wait for rows to render.\u001b[39m\n \u001b[90m 372 |\u001b[39m   \u001b[90m// Retry several times: the list loads its rows lazily as it scrolls.\u001b[39m\u001b[0m"
+                    "snippet": "\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m"
                   },
                   "errors": [
                     {
                       "location": {
                         "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                        "column": 20,
-                        "line": 369
+                        "column": 9,
+                        "line": 177
                       },
-                      "message": "Error: mouse.move: Target page, context or browser has been closed\n\n  367 |     ? Math.max(0, Math.min(viewport.height - 1, rowBox.y + rowBox.height / 2))\n  368 |     : Math.floor(viewport.height * 0.75);\n> 369 |   await page.mouse.move(wheelX, wheelY);\n      |                    ^\n  370 |\n  371 |   // Scroll the page and every scrollable list to the bottom, then wait for rows to render.\n  372 |   // Retry several times: the list loads its rows lazily as it scrolls.\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:369:20)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1365:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1420:5"
+                      "message": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png\n\n\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m\n\u001b[2m    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\u001b[22m\n\u001b[2m    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:501:5)\u001b[22m\n\u001b[2m    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1398:11)\u001b[22m\n\u001b[2m    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1453:5\u001b[22m"
                     }
                   ],
                   "stdout": [
@@ -123,7 +123,13 @@
                       "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Age rule: Submitted and Last updated must be before 2026-09-08 (3 months ago).\n"
+                      "text": "Filter panel not found, reloading the ticket list.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                    },
+                    {
+                      "text": "Age rule: Submitted and Last updated must be before 2026-09-09 (3 months ago).\n"
                     },
                     {
                       "text": "Ticket resolution limit: 20 successfully closed ticket(s).\n"
@@ -132,22 +138,61 @@
                       "text": "Fetched 4 open ticket(s): 0 eligible, 4 ignored.\n"
                     },
                     {
-                      "text": "  row SR-12-26-07967: violated=true submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
+                      "text": "  row INC-12-26-03254: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-07652: violated=false submitted=2026-12-08 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-07967: violated=true submitted=2026-12-08 last-updated=1 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-06798: violated=false submitted=2026-12-07 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-06798: violated=false submitted=2026-12-07 last-updated=1 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
                     },
                     {
-                      "text": "Filter panel is still open; it may cover the ticket list.\n"
+                      "text": "Filter panel is still open; clicking the Applied Filter label to close it.\n"
                     },
                     {
-                      "text": "Sign-in prompt went away on re-check; continuing.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                    },
+                    {
+                      "text": "Scroll attempt 1: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 2: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 3: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 4: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 5: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 6: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 7: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "Scroll attempt 8: no new tickets yet.\n"
+                    },
+                    {
+                      "text": "List header reports 330 ticket(s); 4 row(s) were read on this view.\n"
+                    },
+                    {
+                      "text": "Saved the ticket list HTML to ticket-list-dump.html\n"
+                    },
+                    {
+                      "text": "--- Ticket-list navigation diagnostics ---\n"
+                    },
+                    {
+                      "text": "Frame https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3: {\"scrollContainers\":[{\"tag\":\"DIV\",\"id\":\"loader\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":169,\"clientHeight\":150},{\"tag\":\"DIV\",\"id\":\"headerMenu\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":50,\"clientHeight\":0},{\"tag\":\"NAV\",\"id\":\"\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":30,\"clientHeight\":0},{\"tag\":\"UL\",\"id\":\"\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":30,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"viewWithMenu\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":624,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"main-wrapper\",\"className\":\"inner-wrapper list-wrapper\",\"scrollTop\":0,\"scrollHeight\":480,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"filtersForm1\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":38,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"filterFormData\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":38,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"0\",\"className\":\"main-filter rightPanelFilter\",\"scrollTop\":0,\"scrollHeight\":723,\"clientHeight\":705},{\"tag\":\"DIV\",\"id\":\"\",\"className\":\"submitAction\",\"scrollTop\":0,\"scrollHeight\":24,\"clientHeight\":0},{\"tag\":\"A\",\"id\":\"apply-filter\",\"className\":\"create-filter\",\"scrollTop\":0,\"scrollHeight\":24,\"clientHeight\":0},{\"tag\":\"FORM\",\"id\":\"filtersForm\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":515,\"clientHeight\":0},{\"tag\":\"SELECT\",\"id\":\"filter-Service\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":391,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-Category\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":1700,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-SubCategory\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":1700,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-Status\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":459,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-SLA\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":442,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-FilterBy\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":85,\"clientHeight\":1},{\"tag\":\"UL\",\"id\":\"mainContentDiv\",\"className\":\"mainTickets list\",\"scrollTop\":0,\"scrollHeight\":480,\"clientHeight\":0},{\"tag\":\"TEXTAREA\",\"id\":\"tempTextarea\",\"className\":\"\",\"scrollTop\":19.33333396911621,\"scrollHeight\":19,\"clientHeight\":0}],\"controls\":[{\"tag\":\"A\",\"id\":\"closeSignBlk\",\"className\":\"closeIco\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"x\"},{\"tag\":\"BUTTON\",\"id\":\"yesBtn\",\"className\":\"applyBtn yesBtn\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Yes\"},{\"tag\":\"BUTTON\",\"id\":\"noBtn\",\"className\":\"noBtn\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"No\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"homeIco\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"ticketListLi\",\"className\":\"selected\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"quickTemplate\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"mainMenu\",\"className\":\"pinPanel loadedUnpinned\",\"title\":\"Pin Panel\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdFilterSetIcLnk\",\"className\":\"setIcLnkFilter\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Filter\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":\"Sapphire\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"filterSearch contextIcon comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"createNewButton\",\"title\":\"Create New\",\"ariaLabel\":null,\"rel\":null,\"text\":\"Create New +\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"projectClick\",\"className\":\"selected\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"IT Helpdesk\"},{\"tag\":\"A\",\"id\":\"clearFilterValues\",\"className\":\"archiveIcon clearFilterPreset\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdDefaultProfile\",\"className\":\"defPro\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"archivedView\",\"className\":\"archiveIcon comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"bookmarkIco\",\"className\":\"bookmarkIco\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"gridview\",\"className\":\"switcher\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"listview\",\"className\":\"switcher active\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"emailTorequest\",\"className\":\"emailTorequest\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"saveRecordsBtn\",\"className\":\"saveRecords\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"ico ico-search\",\"title\":\"Search\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdadvFilterSearch\",\"className\":\"comSprite advFilterSearch\",\"title\":\"Advanced Filter\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"createNewFilter\",\"className\":\"btn apply filtercreate comSprite\",\"title\":\"Create Filter\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"apply-filter\",\"className\":\"create-filter\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Apply\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"filterColl comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Modification Time\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"}]}\n"
+                    },
+                    {
+                      "text": "--- end navigation diagnostics ---\n"
                     },
                     {
                       "text": "All browser sessions closed.\n"
@@ -155,7 +200,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-08T11:44:41.942Z",
+                  "startTime": "2026-12-09T04:50:45.225Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -168,6 +213,11 @@
                   ],
                   "attachments": [
                     {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-R-97593-ckets-older-than-AGE-MONTHS\\test-failed-1.png"
+                    },
+                    {
                       "name": "error-context",
                       "contentType": "text/markdown",
                       "path": "D:\\Mirth\\l2_support_automate_pw\\test-results\\sapphire-tckt-close-v1.2-R-97593-ckets-older-than-AGE-MONTHS\\error-context.md"
@@ -175,8 +225,8 @@
                   ],
                   "errorLocation": {
                     "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
-                    "column": 20,
-                    "line": 369
+                    "column": 9,
+                    "line": 177
                   }
                 }
               ],
@@ -185,7 +235,7 @@
           ],
           "id": "4430a02c646efb6c28b9-b88fbad7e29888624e1b",
           "file": "sapphire-tckt-close-v1.2.spec.js",
-          "line": 1417,
+          "line": 1450,
           "column": 1
         }
       ]
@@ -193,8 +243,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-08T11:44:41.422Z",
-    "duration": 488605.30000000005,
+    "startTime": "2026-12-09T04:50:42.936Z",
+    "duration": 158211.065,
     "expected": 0,
     "skipped": 0,
     "unexpected": 1,
