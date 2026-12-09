@@ -7,12 +7,12 @@
 # Test info
 
 - Name: sapphire-tckt-close-v1.2.spec.js >> Resolve violated tickets older than AGE_MONTHS
-- Location: tests\sapphire-tckt-close-v1.2.spec.js:1450:1
+- Location: tests\sapphire-tckt-close-v1.2.spec.js:1929:1
 
 # Error details
 
 ```
-Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png
+Error: "Other" could not be selected. See the "Reason area" table and the candidates line in the log, and SR-07-25-27580-reason-dropdown.png. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: SR-07-25-27580-no-other.png
 ```
 
 # Test source
@@ -119,105 +119,105 @@ Error: Could not find the ticket list Next-page control. Remaining pages were no
   175 |   const file = `${name}.png`;
   176 |   await page.screenshot({ path: file, fullPage: true }).catch(() => {});
 > 177 |   throw new Error(`${message} URL: ${page.url()}. Screenshot: ${file}`);
-      |         ^ Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png
+      |         ^ Error: "Other" could not be selected. See the "Reason area" table and the candidates line in the log, and SR-07-25-27580-reason-dropdown.png. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: SR-07-25-27580-no-other.png
   178 | }
   179 | 
   180 | /**
-  181 |  * Stops the run when the sign-in prompt is showing: saves a screenshot, closes the
-  182 |  * browser, and throws. The script never answers the prompt.
+  181 |  * Clears known session prompts and re-authenticates if the app redirects to its login form.
+  182 |  * Security-verification pages remain manual; this does not attempt to bypass them.
   183 |  */
-  184 | async function stopForSignIn(page) {
-  185 |   await page.screenshot({ path: 'manual-session-sign-in-required.png', fullPage: true }).catch(() => {});
-  186 |   const url = page.url();
-  187 |   console.log('Sign-in prompt is showing. Run stopped and browser closed. Nothing was closed.');
-  188 |   throw new Error(`Sign-in prompt appeared; run stopped and browser closed. URL: ${url}. Screenshot: manual-session-sign-in-required.png`);
-  189 | }
-  190 | 
-  191 | /**
-  192 |  * Closes the "Already signed in" popup (Ok only, never Sign Out) if it is showing.
-  193 |  */
-  194 | async function dismissSessionPopup(page) {
-  195 |   if (/\/ITSM\/setSessionData\.do/i.test(page.url())) {
-  196 |     await fail(page, 'manual-security-verification-required',
-  197 |       'The session redirected to Security Details. Complete any required account verification manually before rerunning.');
-  198 |   }
-  199 | 
-  200 |   for (let attempt = 0; attempt < 25; attempt++) {
-  201 |     const signInPrompt = await findVisible(page,
-  202 |       s => s.getByText(/Do you want to Sign-In/i), 500);
-  203 |     if (signInPrompt) {
-  204 |       // The prompt can flash during page load. Re-check before stopping.
-  205 |       await page.waitForTimeout(2000);
-  206 |       const stillThere = await findVisible(page,
-  207 |         s => s.getByText(/Do you want to Sign-In/i), 500);
-  208 |       if (stillThere) {
-  209 |         const box = await stillThere.loc.boundingBox().catch(() => null);
-  210 |         const viewport = page.viewportSize() ||
-  211 |           await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
-  212 |         if (intersectsViewport(box, viewport)) {
-  213 |           console.log('Sign-in match details:', {
-  214 |             frameUrl: stillThere.scope.url(),
-  215 |             frameName: stillThere.scope.name(),
-  216 |             box,
-  217 |           });
-  218 |           await stopForSignIn(page);
-  219 |         }
-  220 |         console.log('Ignoring off-screen sign-in text match:', {
-  221 |           frameUrl: stillThere.scope.url(),
-  222 |           box,
-  223 |         });
-  224 |       } else {
-  225 |         console.log('Sign-in prompt went away on re-check; continuing.');
-  226 |       }
-  227 |     }
-  228 | 
-  229 |     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
-  230 |     if (!popup) return;
-  231 | 
-  232 |     const popupText = await popup.loc.evaluate(el => (el.innerText || el.textContent || '').trim().slice(0, 200)).catch(() => '');
-  233 |     console.log(`Dismissing the "Already signed in" popup with Ok (attempt ${attempt + 1}). Popup text: ${JSON.stringify(popupText)}`);
-  234 |     const ok = await findVisible(page, s =>
-  235 |       s.getByRole('button', { name: /^\s*ok\s*$/i })
-  236 |         .or(s.getByText(/^\s*Ok\s*$/)),
-  237 |       3000
-  238 |     );
-  239 |     if (!ok) {
-  240 |       await fail(page, 'already-signed-in-popup',
-  241 |         'The "Already signed in" popup appeared, but its Ok button was not found.');
-  242 |     }
-  243 |     // A real mouse click first; the script-level click doesn't always trigger the page handler.
-  244 |     try {
-  245 |       await ok.loc.click({ timeout: 3000 });
-  246 |     } catch (err) {
-  247 |       await clickByScript(ok.loc);
-  248 |     }
-  249 |     await page.waitForTimeout(1500);
-  250 |     // If the popup is still showing, focus its Ok button and press Enter.
-  251 |     if (await findVisible(page, s => s.getByText(/Already signed in/i), 500)) {
-  252 |       console.log('Popup still showing; focusing Ok and pressing Enter.');
-  253 |       await ok.loc.focus().catch(() => {});
-  254 |       await page.keyboard.press('Enter').catch(() => {});
-  255 |       await page.waitForTimeout(1500);
-  256 |     }
-  257 |   }
-  258 | 
-  259 |   const promptRemains = await findVisible(page,
-  260 |     s => s.getByText(/Do you want to Sign-In|Already signed in/i), 1000);
-  261 |   if (promptRemains) {
-  262 |     // Still showing after all attempts: give the operator up to 2 minutes to click Ok in the browser.
-  263 |     // Sign Out is never clicked by this script.
-  264 |     console.log('Popup did not clear by itself. Click Ok on it in the browser window (not Sign Out). Waiting up to 2 minutes...');
-  265 |     const pauseDeadline = Date.now() + 120000;
-  266 |     while (Date.now() < pauseDeadline) {
-  267 |       await page.waitForTimeout(2000);
-  268 |       if (!(await findVisible(page, s => s.getByText(/Already signed in/i), 500))) {
-  269 |         console.log('Popup cleared; continuing.');
-  270 |         return;
-  271 |       }
-  272 |     }
-  273 |     try {
-  274 |       const remaining = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
-  275 |       if (remaining) {
-  276 |         const html = await remaining.loc.evaluate(el => el.outerHTML.slice(0, 3000)).catch(() => '');
-  277 |         fs.writeFileSync('session-popup-dump.html', html);
+  184 | async function dismissSessionPopup(page) {
+  185 |   let loginSubmissions = 0;
+  186 |   for (let attempt = 0; attempt < 12; attempt++) {
+  187 |     if (page.url().match(/\/ITSM\/setSessionData\.do/i)) {
+  188 |       await fail(page, 'manual-security-verification-required',
+  189 |         'The session redirected to Security Details. Complete the required account verification manually before rerunning.');
+  190 |     }
+  191 | 
+  192 |     const signInPrompt = await findVisible(page,
+  193 |       s => s.getByText(/Do you want to Sign-In/i), 500);
+  194 |     if (signInPrompt) {
+  195 |       const box = await signInPrompt.loc.boundingBox().catch(() => null);
+  196 |       const viewport = page.viewportSize() ||
+  197 |         await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  198 |       if (!intersectsViewport(box, viewport)) {
+  199 |         console.log('Ignoring off-screen sign-in text match:', {
+  200 |           frameUrl: signInPrompt.scope.url(),
+  201 |           box,
+  202 |         });
+  203 |       } else {
+  204 |         const yes = signInPrompt.scope.getByRole('button', { name: /^\s*yes\s*$/i })
+  205 |           .or(signInPrompt.scope.getByText(/^\s*Yes\s*$/i))
+  206 |           .filter({ visible: true }).first();
+  207 |         const yesVisible = await yes.isVisible().catch(() => false);
+  208 |         const yesBox = yesVisible ? await yes.boundingBox().catch(() => null) : null;
+  209 |         if (!yesVisible || !intersectsViewport(yesBox, viewport)) {
+  210 |           await fail(page, 'sign-in-prompt-no-yes',
+  211 |             'The on-screen sign-in confirmation appeared but its on-screen Yes control was not found.');
+  212 |         }
+  213 |         console.log('Confirming the visible ITSM sign-in prompt with Yes.');
+  214 |         try {
+  215 |           await yes.click({ timeout: 3000 });
+  216 |         } catch (err) {
+  217 |           await clickByScript(yes);
+  218 |         }
+  219 |         await page.waitForTimeout(1000);
+  220 |         continue;
+  221 |       }
+  222 |     }
+  223 | 
+  224 |     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
+  225 |     if (popup) {
+  226 |       const popupBox = await popup.loc.boundingBox().catch(() => null);
+  227 |       const viewport = page.viewportSize() ||
+  228 |         await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  229 |       if (!intersectsViewport(popupBox, viewport)) {
+  230 |         console.log('Ignoring off-screen "Already signed in" text match:', {
+  231 |           frameUrl: popup.scope.url(),
+  232 |           box: popupBox,
+  233 |         });
+  234 |       } else {
+  235 |         const popupText = await popup.loc.evaluate(el =>
+  236 |           (el.innerText || el.textContent || '').trim().slice(0, 200)
+  237 |         ).catch(() => '');
+  238 |         const ok = popup.scope.getByRole('button', { name: /^\s*ok\s*$/i })
+  239 |           .or(popup.scope.getByText(/^\s*Ok\s*$/i))
+  240 |           .filter({ visible: true }).first();
+  241 |         const okVisible = await ok.isVisible().catch(() => false);
+  242 |         const okBox = okVisible ? await ok.boundingBox().catch(() => null) : null;
+  243 |         if (!okVisible || !intersectsViewport(okBox, viewport)) {
+  244 |           await fail(page, 'already-signed-in-popup',
+  245 |             'The on-screen "Already signed in" popup was found, but its on-screen Ok button was not available.');
+  246 |         }
+  247 |         console.log(`Dismissing "Already signed in" with Ok (attempt ${attempt + 1}). ${JSON.stringify(popupText)}`);
+  248 |         try {
+  249 |           await ok.click({ timeout: 3000 });
+  250 |         } catch (err) {
+  251 |           await clickByScript(ok);
+  252 |         }
+  253 |         let popupDismissed = false;
+  254 |         for (let check = 0; check < 10; check++) {
+  255 |           await page.waitForTimeout(500);
+  256 |           const remainingBox = await popup.loc.boundingBox().catch(() => null);
+  257 |           if (!intersectsViewport(remainingBox, viewport)) {
+  258 |             popupDismissed = true;
+  259 |             break;
+  260 |           }
+  261 |         }
+  262 |         if (!popupDismissed) {
+  263 |           await fail(page, 'already-signed-in-popup-not-dismissed',
+  264 |             'Clicked Ok, but the on-screen "Already signed in" popup remained visible.');
+  265 |         }
+  266 |         continue;
+  267 |       }
+  268 |     }
+  269 | 
+  270 |     const login = await findVisible(page, s => s.locator('#userName'), 500);
+  271 |     if (login) {
+  272 |       if (!PASSWORD) throw new Error('ITSM_PASS is required to re-authenticate after session expiry.');
+  273 |       if (loginSubmissions >= 2) {
+  274 |         await fail(page, 'login-retry-exhausted',
+  275 |           'The ITSM login form remained visible after repeated sign-in attempts.');
+  276 |       }
+  277 | 
 ```

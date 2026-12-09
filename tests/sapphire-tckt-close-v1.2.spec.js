@@ -178,109 +178,139 @@ async function fail(page, name, message) {
 }
 
 /**
- * Stops the run when the sign-in prompt is showing: saves a screenshot, closes the
- * browser, and throws. The script never answers the prompt.
- */
-async function stopForSignIn(page) {
-  await page.screenshot({ path: 'manual-session-sign-in-required.png', fullPage: true }).catch(() => {});
-  const url = page.url();
-  console.log('Sign-in prompt is showing. Run stopped and browser closed. Nothing was closed.');
-  throw new Error(`Sign-in prompt appeared; run stopped and browser closed. URL: ${url}. Screenshot: manual-session-sign-in-required.png`);
-}
-
-/**
- * Closes the "Already signed in" popup (Ok only, never Sign Out) if it is showing.
+ * Clears known session prompts and re-authenticates if the app redirects to its login form.
+ * Security-verification pages remain manual; this does not attempt to bypass them.
  */
 async function dismissSessionPopup(page) {
-  if (/\/ITSM\/setSessionData\.do/i.test(page.url())) {
-    await fail(page, 'manual-security-verification-required',
-      'The session redirected to Security Details. Complete any required account verification manually before rerunning.');
-  }
+  let loginSubmissions = 0;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    if (page.url().match(/\/ITSM\/setSessionData\.do/i)) {
+      await fail(page, 'manual-security-verification-required',
+        'The session redirected to Security Details. Complete the required account verification manually before rerunning.');
+    }
 
-  for (let attempt = 0; attempt < 25; attempt++) {
     const signInPrompt = await findVisible(page,
       s => s.getByText(/Do you want to Sign-In/i), 500);
     if (signInPrompt) {
-      // The prompt can flash during page load. Re-check before stopping.
-      await page.waitForTimeout(2000);
-      const stillThere = await findVisible(page,
-        s => s.getByText(/Do you want to Sign-In/i), 500);
-      if (stillThere) {
-        const box = await stillThere.loc.boundingBox().catch(() => null);
-        const viewport = page.viewportSize() ||
-          await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
-        if (intersectsViewport(box, viewport)) {
-          console.log('Sign-in match details:', {
-            frameUrl: stillThere.scope.url(),
-            frameName: stillThere.scope.name(),
-            box,
-          });
-          await stopForSignIn(page);
-        }
+      const box = await signInPrompt.loc.boundingBox().catch(() => null);
+      const viewport = page.viewportSize() ||
+        await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+      if (!intersectsViewport(box, viewport)) {
         console.log('Ignoring off-screen sign-in text match:', {
-          frameUrl: stillThere.scope.url(),
+          frameUrl: signInPrompt.scope.url(),
           box,
         });
       } else {
-        console.log('Sign-in prompt went away on re-check; continuing.');
+        const yes = signInPrompt.scope.getByRole('button', { name: /^\s*yes\s*$/i })
+          .or(signInPrompt.scope.getByText(/^\s*Yes\s*$/i))
+          .filter({ visible: true }).first();
+        const yesVisible = await yes.isVisible().catch(() => false);
+        const yesBox = yesVisible ? await yes.boundingBox().catch(() => null) : null;
+        if (!yesVisible || !intersectsViewport(yesBox, viewport)) {
+          await fail(page, 'sign-in-prompt-no-yes',
+            'The on-screen sign-in confirmation appeared but its on-screen Yes control was not found.');
+        }
+        console.log('Confirming the visible ITSM sign-in prompt with Yes.');
+        try {
+          await yes.click({ timeout: 3000 });
+        } catch (err) {
+          await clickByScript(yes);
+        }
+        await page.waitForTimeout(1000);
+        continue;
       }
     }
 
     const popup = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
-    if (!popup) return;
-
-    const popupText = await popup.loc.evaluate(el => (el.innerText || el.textContent || '').trim().slice(0, 200)).catch(() => '');
-    console.log(`Dismissing the "Already signed in" popup with Ok (attempt ${attempt + 1}). Popup text: ${JSON.stringify(popupText)}`);
-    const ok = await findVisible(page, s =>
-      s.getByRole('button', { name: /^\s*ok\s*$/i })
-        .or(s.getByText(/^\s*Ok\s*$/)),
-      3000
-    );
-    if (!ok) {
-      await fail(page, 'already-signed-in-popup',
-        'The "Already signed in" popup appeared, but its Ok button was not found.');
-    }
-    // A real mouse click first; the script-level click doesn't always trigger the page handler.
-    try {
-      await ok.loc.click({ timeout: 3000 });
-    } catch (err) {
-      await clickByScript(ok.loc);
-    }
-    await page.waitForTimeout(1500);
-    // If the popup is still showing, focus its Ok button and press Enter.
-    if (await findVisible(page, s => s.getByText(/Already signed in/i), 500)) {
-      console.log('Popup still showing; focusing Ok and pressing Enter.');
-      await ok.loc.focus().catch(() => {});
-      await page.keyboard.press('Enter').catch(() => {});
-      await page.waitForTimeout(1500);
-    }
-  }
-
-  const promptRemains = await findVisible(page,
-    s => s.getByText(/Do you want to Sign-In|Already signed in/i), 1000);
-  if (promptRemains) {
-    // Still showing after all attempts: give the operator up to 2 minutes to click Ok in the browser.
-    // Sign Out is never clicked by this script.
-    console.log('Popup did not clear by itself. Click Ok on it in the browser window (not Sign Out). Waiting up to 2 minutes...');
-    const pauseDeadline = Date.now() + 120000;
-    while (Date.now() < pauseDeadline) {
-      await page.waitForTimeout(2000);
-      if (!(await findVisible(page, s => s.getByText(/Already signed in/i), 500))) {
-        console.log('Popup cleared; continuing.');
-        return;
+    if (popup) {
+      const popupBox = await popup.loc.boundingBox().catch(() => null);
+      const viewport = page.viewportSize() ||
+        await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+      if (!intersectsViewport(popupBox, viewport)) {
+        console.log('Ignoring off-screen "Already signed in" text match:', {
+          frameUrl: popup.scope.url(),
+          box: popupBox,
+        });
+      } else {
+        const popupText = await popup.loc.evaluate(el =>
+          (el.innerText || el.textContent || '').trim().slice(0, 200)
+        ).catch(() => '');
+        const ok = popup.scope.getByRole('button', { name: /^\s*ok\s*$/i })
+          .or(popup.scope.getByText(/^\s*Ok\s*$/i))
+          .filter({ visible: true }).first();
+        const okVisible = await ok.isVisible().catch(() => false);
+        const okBox = okVisible ? await ok.boundingBox().catch(() => null) : null;
+        if (!okVisible || !intersectsViewport(okBox, viewport)) {
+          await fail(page, 'already-signed-in-popup',
+            'The on-screen "Already signed in" popup was found, but its on-screen Ok button was not available.');
+        }
+        console.log(`Dismissing "Already signed in" with Ok (attempt ${attempt + 1}). ${JSON.stringify(popupText)}`);
+        try {
+          await ok.click({ timeout: 3000 });
+        } catch (err) {
+          await clickByScript(ok);
+        }
+        let popupDismissed = false;
+        for (let check = 0; check < 10; check++) {
+          await page.waitForTimeout(500);
+          const remainingBox = await popup.loc.boundingBox().catch(() => null);
+          if (!intersectsViewport(remainingBox, viewport)) {
+            popupDismissed = true;
+            break;
+          }
+        }
+        if (!popupDismissed) {
+          await fail(page, 'already-signed-in-popup-not-dismissed',
+            'Clicked Ok, but the on-screen "Already signed in" popup remained visible.');
+        }
+        continue;
       }
     }
-    try {
-      const remaining = await findVisible(page, s => s.getByText(/Already signed in/i), 500);
-      if (remaining) {
-        const html = await remaining.loc.evaluate(el => el.outerHTML.slice(0, 3000)).catch(() => '');
-        fs.writeFileSync('session-popup-dump.html', html);
-        console.log('Saved the popup HTML to session-popup-dump.html');
+
+    const login = await findVisible(page, s => s.locator('#userName'), 500);
+    if (login) {
+      if (!PASSWORD) throw new Error('ITSM_PASS is required to re-authenticate after session expiry.');
+      if (loginSubmissions >= 2) {
+        await fail(page, 'login-retry-exhausted',
+          'The ITSM login form remained visible after repeated sign-in attempts.');
       }
-    } catch (err) { /* ignore */ }
-    await fail(page, 'session-popup-not-dismissed',
-      'The session popup remained visible after repeated attempts to dismiss it.');
+
+      const password = login.scope.locator('#password');
+      const submit = login.scope.locator('#loginId');
+      if (!(await password.isVisible().catch(() => false)) ||
+          !(await submit.isVisible().catch(() => false))) {
+        await fail(page, 'login-form-incomplete',
+          'The login page appeared, but its password field or submit control was not available.');
+      }
+
+      console.log(`Submitting ITSM credentials after session expiry (attempt ${loginSubmissions + 1}).`);
+      await login.loc.fill(USERNAME);
+      await password.fill(PASSWORD);
+      await submit.click();
+      loginSubmissions++;
+      await page.waitForTimeout(1000);
+
+      const loginError = await findVisible(page,
+        s => s.getByText(/invalid (?:user(?:name)?|password|credentials)|account locked/i), 500);
+      if (loginError) {
+        await fail(page, 'login-failed',
+          'The ITSM site rejected the configured credentials; no ticket actions were attempted.');
+      }
+      continue;
+    }
+
+    const expired = await findVisible(page,
+      s => s.getByText(/session (?:has )?expired|please sign[ -]?in again/i), 500);
+    if (expired) {
+      console.log('Session-expired message detected; returning to the ITSM login page.');
+      await page.goto(LOGIN_URL, { waitUntil: 'domcontentloaded' });
+      continue;
+    }
+    return;
   }
+
+  await fail(page, 'session-recovery-exhausted',
+    'Could not clear the ITSM session prompt or restore the login session after 12 recovery steps.');
 }
 
 /** Waits for the application's ticket-list overlay to finish loading. */
@@ -319,9 +349,12 @@ async function getTicketRows(page) {
         if (!new RegExp(reSrc, 'i').test(norm(el.textContent))) return;
         if (Array.from(el.children).some(c => countIn(c) > 0)) return;
 
-        let row = el;
-        while (row.parentElement && countIn(row.parentElement) === 1) {
-          row = row.parentElement;
+        let row = el.closest('li.lst-ticket, .slick-row');
+        if (!row) {
+          row = el;
+          while (row.parentElement && countIn(row.parentElement) === 1) {
+            row = row.parentElement;
+          }
         }
         if (seen.has(row) || row.getClientRects().length === 0) return;
 
@@ -383,8 +416,10 @@ async function closeFilterPanel(page) {
 }
 
 async function advanceToNextTicketPage(page, currentRows) {
-  await closeFilterPanel(page);
   await dismissSessionPopup(page);
+  await openHelpdeskList(page);
+  await openMyOpenRequests(page);
+  await closeFilterPanel(page);
   await waitForTicketListReady(page);
 
   const currentTicketNos = new Set(currentRows.map(row => row.ticketNo));
@@ -401,21 +436,31 @@ async function advanceToNextTicketPage(page, currentRows) {
     : Math.floor(viewport.height * 0.75);
   await page.mouse.move(wheelX, wheelY);
 
-  // Scroll the page and every scrollable list to the bottom, then wait for rows to render.
-  // Retry several times: the list loads its rows lazily as it scrolls.
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  // Drive both the window and nested list scrollers; some list views only load on wheel events.
+  let unchangedScrolls = 0;
+  let previousScrollState = '';
+  for (let attempt = 1; attempt <= 20 && unchangedScrolls < 8; attempt++) {
     for (const frame of page.frames()) {
       await frame.evaluate(() => {
-        const scroller = document.scrollingElement || document.documentElement;
-        scroller.scrollTop = scroller.scrollHeight;
-        document.querySelectorAll('body *').forEach(el => {
-          if (el.scrollHeight > el.clientHeight + 8 && /(auto|scroll)/i.test(getComputedStyle(el).overflowY)) {
-            el.scrollTop = el.scrollHeight;
+        const list = document.querySelector('#mainContentDiv');
+        const candidates = new Set([document.scrollingElement || document.documentElement]);
+        for (let el = list; el; el = el.parentElement) candidates.add(el);
+
+        for (const el of candidates) {
+          if (el.scrollHeight > el.clientHeight + 8) {
+            el.scrollTop = el.scrollHeight - el.clientHeight;
           }
-        });
+          el.dispatchEvent(new Event('scroll', { bubbles: true }));
+        }
+        window.dispatchEvent(new Event('scroll'));
       }).catch(() => {});
     }
-    await page.waitForTimeout(2500);
+    await page.mouse.wheel(0, Math.max(500, Math.floor(viewport.height * 0.85))).catch(() => {});
+    await page.waitForTimeout(1000);
+    await dismissSessionPopup(page);
+    if (!await isTicketListView(page)) {
+      await openMyOpenRequests(page);
+    }
     await waitForTicketListReady(page);
     const afterScroll = await getTicketRows(page);
     if (afterScroll?.rows.some(row => !currentTicketNos.has(row.ticketNo))) {
@@ -423,6 +468,21 @@ async function advanceToNextTicketPage(page, currentRows) {
       return true;
     }
     console.log(`Scroll attempt ${attempt}: no new tickets yet.`);
+    const scrollState = await Promise.all(page.frames().map(frame => frame.evaluate(() => {
+      const list = document.querySelector('#mainContentDiv');
+      const elements = new Set([document.scrollingElement || document.documentElement]);
+      for (let el = list; el; el = el.parentElement) elements.add(el);
+      return Array.from(elements).map(el => [
+        el.id || el.tagName,
+        el.scrollTop,
+        el.scrollHeight,
+        el.clientHeight,
+        getComputedStyle(el).overflowY
+      ]);
+    }).catch(() => [])));
+    const currentScrollState = JSON.stringify(scrollState);
+    unchangedScrolls = currentScrollState === previousScrollState ? unchangedScrolls + 1 : 0;
+    previousScrollState = currentScrollState;
   }
 
   const nextSelector = [
@@ -442,19 +502,19 @@ async function advanceToNextTicketPage(page, currentRows) {
     'button:has-text("Next")'
   ].join(',');
 
-  let next = null;
-  for (const frame of page.frames()) {
-    const candidates = frame.locator(nextSelector).filter({ visible: true });
-    const count = await candidates.count().catch(() => 0);
-    for (let i = 0; i < count; i++) {
-      const loc = candidates.nth(i);
-      if (await loc.isVisible().catch(() => false)) {
-        next = { loc };
-        break;
+  const findNextControl = async () => {
+    for (const frame of page.frames()) {
+      const candidates = frame.locator(nextSelector).filter({ visible: true });
+      const count = await candidates.count().catch(() => 0);
+      for (let i = 0; i < count; i++) {
+        const loc = candidates.nth(i);
+        if (await loc.isVisible().catch(() => false)) return { loc };
       }
     }
-    if (next) break;
-  }
+    return null;
+  };
+
+  let next = await findNextControl();
 
   if (!next) {
     const total = await readListTotal(page);
@@ -594,15 +654,40 @@ async function dumpDiagnostics(page, label) {
       ).filter(el => el.getClientRects().length > 0).map(el => ({
         tag: el.tagName,
         id: el.id,
+        name: el.getAttribute('name'),
+        placeholder: el.getAttribute('placeholder'),
+        ariaLabel: el.getAttribute('aria-label'),
         cls: String(el.className).slice(0, 60),
         value: (('value' in el ? el.value : el.textContent) || '').slice(0, 60)
-      }))
+      })),
+      editorDocument: document.body ? {
+        bodyClass: String(document.body.className || ''),
+        bodyEditable: document.body.isContentEditable,
+        designMode: document.designMode
+      } : null
     })).catch(() => null);
+    const owner = await scope.frameElement().catch(() => null);
+    const ownerInfo = owner
+      ? await owner.evaluate(el => ({
+        id: el.id || '',
+        name: el.getAttribute('name') || '',
+        title: el.getAttribute('title') || '',
+        className: String(el.className || '')
+      })).catch(() => null)
+      : null;
     if (!info) continue;
-    if (info.stateLinks.length || info.entryBoxes.length) {
-      console.log(`Frame ${scope.url()}:`);
+    const isEditorFrame = info.editorDocument &&
+      (info.editorDocument.bodyEditable || info.editorDocument.designMode === 'on' ||
+        /cke|editor|comment|rich.?text/i.test(info.editorDocument.bodyClass));
+    const editorOwner = ownerInfo &&
+      /cke|editor|comment|rich.?text/i.test(
+        `${ownerInfo.id} ${ownerInfo.name} ${ownerInfo.title} ${ownerInfo.className}`
+      );
+    if (info.stateLinks.length || info.entryBoxes.length || isEditorFrame || editorOwner) {
+      console.log(`Frame ${scope.url()} owner=${JSON.stringify(ownerInfo)}:`);
       if (info.stateLinks.length) console.table(info.stateLinks);
       if (info.entryBoxes.length) console.table(info.entryBoxes);
+      if (isEditorFrame) console.log(`Editor document: ${JSON.stringify(info.editorDocument)}`);
     }
   }
   console.log('--- end diagnostics ---');
@@ -733,7 +818,15 @@ async function chooseReasonOther(page, reasonForm, ticketNo) {
   await reasonForm.loc.scrollIntoViewIfNeeded().catch(() => {});
   await page.waitForTimeout(300);
 
-  const control = await findReasonControl(reasonForm);
+  let control = await findReasonControl(reasonForm);
+  if (!control) {
+    console.log('Reason field is not visible yet; trying to expand its section.');
+    await reasonForm.loc.click().catch(err => {
+      console.log(`Could not click the reason section label: ${err.message.split('\n')[0]}`);
+    });
+    await page.waitForTimeout(300);
+    control = await findReasonControl(reasonForm);
+  }
   if (!control) {
     console.log('No reason dropdown control found below the form label.');
     await dumpReasonArea(page, ticketNo);
@@ -940,99 +1033,381 @@ async function readFieldText(loc) {
   return String(value).trim();
 }
 
-/**
- * Finds the frame whose body is the CKEditor editing area (class "cke_editable").
- */
-async function findEditorFrame(page) {
+/** Finds a visible editable target in any frame, including CKEditor and designMode frames. */
+async function findEditorTarget(page) {
+  const commentLabel = await findVisible(page,
+    scope => scope.getByText(/^\s*Comment\s*\*?\s*$/i),
+    500
+  );
+  if (commentLabel) {
+    const labelBox = await commentLabel.loc.boundingBox().catch(() => null);
+    if (labelBox) {
+      let closest = null;
+      for (const frame of page.frames()) {
+        if (frame.parentFrame() !== commentLabel.scope) continue;
+        const owner = await frame.frameElement().catch(() => null);
+        if (!owner) continue;
+        const box = await owner.boundingBox().catch(() => null);
+        if (!box || box.width < 200 || box.height < 60) continue;
+
+        const gap = box.y - (labelBox.y + labelBox.height);
+        const overlapsLabel = box.x < labelBox.x + labelBox.width + 160 &&
+          box.x + box.width > labelBox.x - 100;
+        if (!overlapsLabel || gap < -20 || gap > 500) continue;
+
+        const score = gap + Math.abs(box.x - labelBox.x) / 4;
+        if (!closest || score < closest.score) closest = { frame, score };
+      }
+      if (closest) {
+        const loc = closest.frame.locator('body');
+        if (await loc.isVisible().catch(() => false)) {
+          return {
+            frame: closest.frame,
+            loc,
+            how: 'iframe positioned beneath the Comment label',
+            frameInfo: null
+          };
+        }
+      }
+    }
+  }
+
   for (const frame of page.frames()) {
-    const isEditor = await frame.evaluate(() =>
+    const isEditableDocument = await frame.evaluate(() =>
       !!document.body && (
         document.body.classList.contains('cke_editable') ||
         document.body.isContentEditable ||
-        !!document.querySelector('[contenteditable="true"].cke_editable')
+        document.designMode === 'on' ||
+        !!document.querySelector('[contenteditable="true"]')
       )
     ).catch(() => false);
-    if (isEditor) return frame;
+    const frameElement = await frame.frameElement().catch(() => null);
+    const frameInfo = frameElement
+      ? await frameElement.evaluate(el => ({
+        id: el.id || '',
+        name: el.getAttribute('name') || '',
+        title: el.getAttribute('title') || '',
+        className: String(el.className || '')
+      })).catch(() => null)
+      : null;
+    const frameLabel = frameInfo
+      ? `${frameInfo.id} ${frameInfo.name} ${frameInfo.title} ${frameInfo.className}`
+      : '';
+    const isNamedEditorFrame = /cke|editor|comment|rich.?text/i.test(frameLabel);
+    if (!isEditableDocument && !isNamedEditorFrame) continue;
+
+    const editors = [
+      '[contenteditable="true"][aria-label*="comment" i]',
+      '[contenteditable="true"][id*="comment" i]',
+      '[contenteditable="true"][name*="comment" i]',
+      'body.cke_editable',
+      '[contenteditable="true"].cke_editable',
+      '[role="textbox"][contenteditable="true"]',
+      '[contenteditable="true"]',
+      'body'
+    ];
+    for (const selector of editors) {
+      const loc = frame.locator(selector).filter({ visible: true }).first();
+      if (await loc.isVisible().catch(() => false)) {
+        return { frame, loc, how: selector, frameInfo };
+      }
+    }
   }
   return null;
 }
 
-/** Finds a visible plain Comment textarea, including in nested frames. */
+/** Finds a visible Comment field by ID, accessible label, or comment-specific attributes. */
 async function findPlainComment(page) {
+  const selectors = [
+    '#stateComment',
+    'textarea[id*="comment" i], textarea[name*="comment" i], textarea[placeholder*="comment" i], textarea[aria-label*="comment" i]',
+    'input[type="text"][id*="comment" i], input[type="text"][name*="comment" i], input[type="text"][placeholder*="comment" i], input[type="text"][aria-label*="comment" i]',
+    '[role="textbox"][aria-label*="comment" i], [contenteditable="true"][aria-label*="comment" i], [contenteditable="true"][id*="comment" i], [contenteditable="true"][name*="comment" i]'
+  ];
   for (const scope of page.frames()) {
-    const plain = scope.locator('#stateComment');
-    if (await plain.isVisible().catch(() => false)) return plain;
+    const labeled = [
+      ['accessible label', () => scope.getByLabel(/comment/i)],
+      ['textbox role', () => scope.getByRole('textbox', { name: /comment/i })]
+    ];
+    for (const [how, build] of labeled) {
+      const loc = build().filter({ visible: true }).first();
+      if (await loc.isVisible().catch(() => false)) return { loc, how };
+    }
+    for (const selector of selectors) {
+      const loc = scope.locator(selector).filter({ visible: true }).first();
+      if (await loc.isVisible().catch(() => false)) return { loc, how: selector };
+    }
+
+    const unlabeled = scope.locator('textarea, input[type="text"], [role="textbox"], [contenteditable="true"]')
+      .filter({ visible: true });
+    const count = await unlabeled.count().catch(() => 0);
+    for (let i = 0; i < count; i++) {
+      const loc = unlabeled.nth(i);
+      const inCommentContext = await loc.evaluate(el => {
+        for (let parent = el.parentElement, depth = 0;
+          parent && parent !== document.body && depth < 6;
+          parent = parent.parentElement, depth++) {
+          const text = parent.innerText || parent.textContent || '';
+          if (text.length <= 800 && /\bcomment\b/i.test(text)) return true;
+        }
+        return false;
+      }).catch(() => false);
+      if (inCommentContext) return { loc, how: 'field inside a Comment-labeled section' };
+    }
   }
   return null;
+}
+
+/** Syncs comment editors and reads the associated submitted field as plain text. */
+async function syncAndReadSubmittedComment(page) {
+  for (const frame of page.frames()) {
+    const state = await frame.evaluate(expectedText => {
+      const toText = value => {
+        const container = document.createElement('div');
+        container.innerHTML = String(value || '');
+        return (container.innerText || container.textContent || '')
+          .replace(/\u00a0/g, ' ').trim();
+      };
+      const hasCommentLabel = field => {
+        const attributes = [
+          field.id,
+          field.getAttribute('name'),
+          field.getAttribute('placeholder'),
+          field.getAttribute('aria-label'),
+          field.getAttribute('title')
+        ].join(' ');
+        if (/comment/i.test(attributes)) return true;
+        return Array.from(document.querySelectorAll('label')).some(label =>
+          (field.id && label.htmlFor === field.id) ||
+          (label.contains(field) && /comment/i.test(label.innerText || label.textContent || ''))
+        ) || (() => {
+          for (let parent = field.parentElement, depth = 0;
+            parent && parent !== document.body && depth < 6;
+            parent = parent.parentElement, depth++) {
+            const text = parent.innerText || parent.textContent || '';
+            if (text.length <= 800 && /\bcomment\b/i.test(text)) return true;
+          }
+          return false;
+        })();
+      };
+
+      const editors = window.CKEDITOR && window.CKEDITOR.instances;
+      if (editors) {
+        const instances = Object.values(editors);
+        const matching = instances.filter(editor => {
+          const source = editor.element && editor.element.$;
+          return /comment/i.test(editor.name || '') ||
+            (source && (source.id === 'stateComment' || hasCommentLabel(source)));
+        });
+        const candidates = matching.length ? matching
+          : instances.length === 1 ? instances : [];
+        const values = [];
+        for (const editor of candidates) {
+          const source = editor.element && editor.element.$;
+          if (source && typeof editor.updateElement === 'function') {
+            editor.updateElement();
+            const value = source.value !== undefined ? source.value : source.innerText;
+            values.push(toText(value));
+          }
+        }
+        const matchingValue = values.find(value => value === expectedText);
+        if (matchingValue !== undefined) return matchingValue;
+      }
+
+      const fields = Array.from(document.querySelectorAll(
+        '#stateComment, textarea, input[type="text"], [role="textbox"], [contenteditable="true"]'
+      ));
+      const matchingFields = fields.filter(field =>
+        field.id === 'stateComment' || hasCommentLabel(field)
+      );
+      const values = matchingFields.map(field =>
+        toText(field.value !== undefined ? field.value : field.innerText || field.textContent)
+      );
+      const matchingValue = values.find(value => value === expectedText);
+      if (matchingValue !== undefined) return matchingValue;
+      if (values.length === 1) return values[0];
+      return null;
+    }, COMMENT_TEXT).catch(() => null);
+    if (state !== null) return state;
+  }
+  return null;
+}
+
+/** Replaces the visible editor text, falling back to keyboard input if fill is unsupported. */
+async function typeCommentInto(loc) {
+  try {
+    await loc.fill(COMMENT_TEXT, { timeout: 3000 });
+  } catch (err) {
+    console.log(`Comment fill() fallback: ${err.message.split('\n')[0]}`);
+  }
+  if (await readFieldText(loc) === COMMENT_TEXT) return true;
+
+  try {
+    await loc.click({ timeout: 3000 });
+  } catch (err) {
+    await clickByScript(loc);
+  }
+  await loc.press('Control+A').catch(() => {});
+  await loc.pressSequentially(COMMENT_TEXT, { delay: 25 });
+  return (await readFieldText(loc)) === COMMENT_TEXT;
+}
+
+/** Uses a real pointer/keyboard action inside an editor iframe as a final fallback. */
+async function typeCommentAtEditorCoordinates(page, target) {
+  const owner = await target.frame.frameElement().catch(() => null);
+  if (!owner) return false;
+  const box = await owner.boundingBox().catch(() => null);
+  if (!box || box.width < 200 || box.height < 60) return false;
+
+  const x = Math.min(box.x + 24, box.x + box.width - 8);
+  const y = Math.min(box.y + 24, box.y + box.height - 8);
+  await page.mouse.click(x, y);
+  await page.keyboard.press('Control+A');
+  await page.keyboard.insertText(COMMENT_TEXT);
+  await page.waitForTimeout(300);
+  return (await readFieldText(target.loc)) === COMMENT_TEXT;
+}
+
+/** Sets CKEditor data through its owning page instance when the frame can be mapped. */
+async function setCommentThroughCkEditor(page, target) {
+  const parent = target.frame.parentFrame();
+  if (!parent) return null;
+
+  const owner = await target.frame.frameElement().catch(() => null);
+  const identity = owner
+    ? await owner.evaluate(el => ({
+      id: el.id || '',
+      name: el.getAttribute('name') || '',
+      title: el.getAttribute('title') || ''
+    })).catch(() => null)
+    : null;
+  if (!identity) return null;
+
+  return parent.evaluate(({ identity, text }) => {
+    const ckeditor = window.CKEDITOR;
+    if (!ckeditor || !ckeditor.instances) return null;
+
+    const instances = Object.values(ckeditor.instances);
+    const ownsFrame = editor => {
+      const container = editor.container && editor.container.$;
+      const iframe = container && container.querySelector('iframe');
+      return !!iframe && (
+        (identity.id && iframe.id === identity.id) ||
+        (identity.name && iframe.getAttribute('name') === identity.name) ||
+        (identity.title && iframe.getAttribute('title') === identity.title)
+      );
+    };
+    let editor = instances.find(ownsFrame);
+    if (!editor) {
+      const named = instances.filter(instance => {
+        const source = instance.element && instance.element.$;
+        const sourceName = source
+          ? `${source.id || ''} ${source.getAttribute('name') || ''}`
+          : '';
+        return /comment/i.test(`${instance.name || ''} ${sourceName}`);
+      });
+      if (named.length === 1) editor = named[0];
+      else if (instances.length === 1) editor = instances[0];
+    }
+    if (!editor || typeof editor.setData !== 'function') return null;
+
+    return new Promise(resolve => {
+      let completed = false;
+      const finish = () => {
+        if (completed) return;
+        completed = true;
+        if (typeof editor.updateElement === 'function') editor.updateElement();
+        const source = editor.element && editor.element.$;
+        const toText = value => {
+          const container = document.createElement('div');
+          container.innerHTML = String(value || '');
+          return (container.innerText || container.textContent || '')
+            .replace(/\u00a0/g, ' ').trim();
+        };
+        resolve({
+          editorText: toText(editor.getData()),
+          submittedText: toText(source && source.value)
+        });
+      };
+      editor.setData(text, finish);
+      setTimeout(finish, 5000);
+    });
+  }, { identity, text: COMMENT_TEXT }).catch(() => null);
 }
 
 /** Reads the comment text and checks the "Please provide Comment" warning. */
 async function commentIsOk(page, readText) {
   const text = ((await readText().catch(() => '')) || '').trim();
-  const warningShown = await page.getByText(/Please provide Comment/i)
-    .filter({ visible: true }).count();
-  return { text, warningShown: warningShown > 0, ok: text === COMMENT_TEXT && warningShown === 0 };
+  let warningShown = false;
+  for (const frame of page.frames()) {
+    const count = await frame.getByText(/Please provide Comment/i)
+      .filter({ visible: true }).count().catch(() => 0);
+    if (count > 0) {
+      warningShown = true;
+      break;
+    }
+  }
+  return { text, warningShown, ok: text === COMMENT_TEXT && !warningShown };
 }
 
 /**
  * Types COMMENT_TEXT into the Resolved dialog's Comment field.
- * The dialog can take a few seconds to build its editor, so this waits up to
- * 8 seconds for the CKEditor body. If the editor never appears, it uses the
- * plain Comment textarea (#stateComment) when that is visible.
- * Returns true only when the text is in the box and the warning is gone.
+ * The dialog can take a few seconds to build its editor. If the editor never
+ * appears, it uses the plain Comment textarea (#stateComment) when visible.
+ * Returns true only when the text is in the submitted field and the warning is gone.
  */
 async function enterComment(page) {
   await dismissSessionPopup(page);
 
-  const start = Date.now();
-  let editorFrame = null;
-  while (Date.now() - start < 15000 && !editorFrame) {
-    editorFrame = await findEditorFrame(page);
-    if (!editorFrame) {
-      await dismissSessionPopup(page);
-      await page.waitForTimeout(500);
-    }
-  }
-
-  if (editorFrame) {
-    const body = editorFrame.locator('body');
-    await body.click();
-    await page.keyboard.press('Control+A');
-    await page.keyboard.insertText(COMMENT_TEXT);
-    await page.waitForTimeout(300);
-
-    // Sync CKEditor so the underlying textarea holds the text too
-    await editorFrame.evaluate(() => {
-      if (window.CKEDITOR && CKEDITOR.instances) {
-        Object.values(CKEDITOR.instances).forEach(ed => ed.updateElement());
-      }
-    }).catch(() => {});
-    await page.waitForTimeout(300);
-
-    const result = await commentIsOk(page, () => body.innerText());
-    const hidden = await page.evaluate(() => {
-      const ta = document.querySelector('#stateComment');
-      return ta ? ta.value.trim() : '';
-    }).catch(() => '');
-    console.log(`CKEditor reads "${result.text}", textarea reads "${hidden}", warning visible: ${result.warningShown}`);
-    return result.ok;
-  }
-
   const plain = await findPlainComment(page);
   if (plain) {
-    await plain.fill(COMMENT_TEXT);
-    await plain.evaluate(el => {
+    console.log(`Comment field found via ${plain.how}.`);
+    const typed = await typeCommentInto(plain.loc);
+    await plain.loc.evaluate(el => {
       el.dispatchEvent(new Event('input', { bubbles: true }));
       el.dispatchEvent(new Event('change', { bubbles: true }));
       el.blur();
     });
     await page.waitForTimeout(300);
-    const result = await commentIsOk(page, () => plain.inputValue());
-    console.log(`Plain textarea reads "${result.text}", warning visible: ${result.warningShown}`);
-    return result.ok;
+    const result = await commentIsOk(page, () => readFieldText(plain.loc));
+    const submittedValue = await syncAndReadSubmittedComment(page);
+    console.log(`Plain comment field reads "${result.text}", submitted value reads "${submittedValue ?? 'missing'}", warning visible: ${result.warningShown}`);
+    if (typed && result.ok && submittedValue === COMMENT_TEXT) return true;
   }
 
-  console.log('Neither the CKEditor body nor #stateComment is visible after 8 seconds.');
+  const start = Date.now();
+  let editor = null;
+  while (Date.now() - start < 15000 && !editor) {
+    editor = await findEditorTarget(page);
+    if (!editor) {
+      await dismissSessionPopup(page);
+      await page.waitForTimeout(500);
+    }
+  }
+
+  if (editor) {
+    console.log(`Comment editor found in frame ${editor.frame.url()} via ${editor.how}.`);
+    const apiResult = await setCommentThroughCkEditor(page, editor);
+    if (apiResult) {
+      console.log(`CKEditor API reads "${apiResult.editorText}", submitted field reads "${apiResult.submittedText}".`);
+    } else {
+      console.log('No CKEditor instance matched the editing frame; using direct editor input.');
+    }
+    let typed = !!apiResult &&
+      apiResult.editorText === COMMENT_TEXT &&
+      apiResult.submittedText === COMMENT_TEXT;
+    if (!typed) typed = await typeCommentInto(editor.loc);
+    if (!typed) {
+      console.log('Editor text was not confirmed after fill/keyboard input; trying a pointer click inside the editor frame.');
+      typed = await typeCommentAtEditorCoordinates(page, editor);
+    }
+    const submittedValue = await syncAndReadSubmittedComment(page);
+    const result = await commentIsOk(page, () => readFieldText(editor.loc));
+    console.log(`Editable field reads "${result.text}", submitted value reads "${submittedValue ?? 'missing'}", warning visible: ${result.warningShown}`);
+    return typed && result.ok && submittedValue === COMMENT_TEXT;
+  }
+
+  console.log('No editable frame or labeled comment field was found after 15 seconds.');
   return false;
 }
 
@@ -1137,6 +1512,9 @@ async function advanceThroughWorkInProgress(page, row) {
   if (!entered) {
     await dumpDiagnostics(page, `${row.ticketNo} Work in Progress comment not entered`);
     throw new SkipTicket('Could not enter the required Work in Progress comment');
+  }
+  if (await syncAndReadSubmittedComment(page) !== COMMENT_TEXT) {
+    throw new SkipTicket('Required comment was not present in the submitted field before confirmation');
   }
   await confirm.loc.click();
   await confirm.loc.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
@@ -1254,6 +1632,11 @@ async function resolveFromList(page, row) {
     await dumpDiagnostics(page, `${row.ticketNo} Confirm not found`);
     await fail(page, `${row.ticketNo}-confirm`, 'Confirm button did not appear.');
   }
+  if (await syncAndReadSubmittedComment(page) !== COMMENT_TEXT) {
+    await dumpDiagnostics(page, `${row.ticketNo} submitted comment missing before Confirm`);
+    await fail(page, `${row.ticketNo}-comment-missing`,
+      'The comment was not present in the submitted form field. Ticket was NOT confirmed.');
+  }
   await confirm.loc.click();
 
   await confirm.loc.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
@@ -1268,93 +1651,162 @@ async function resolveFromList(page, row) {
   return true;
 }
 
-/** Selects "My Open Request" from the Applied Filter list. */
-async function openMyOpenRequests(page) {
-  await dismissSessionPopup(page);
-
-  const find = () => findVisible(page, s => s.getByText(/My\s*Open\s*Request/i), 2000);
-
-  let option = await find();
-  if (!option) {
-    const currentFilter = await findVisible(page, s =>
-      s.locator('#configuredFiltersList .filterGroupTitle')
-        .filter({ hasText: /My\s*Resolved\s*Request/i }),
-      10000
-    );
-    if (currentFilter) {
-      await currentFilter.loc.click();
-      option = await find();
-    }
+async function isTicketListView(page) {
+  for (const frame of page.frames()) {
+    if (await frame.locator('#configuredFiltersList').count().catch(() => 0)) return true;
   }
-  if (!option) {
-    // After a ticket closes, the filter panel may be missing. Reload the list once.
-    console.log('Filter panel not found, reloading the ticket list.');
-    await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
-    await page.waitForTimeout(3000);
-    await dismissSessionPopup(page);
-    option = await find();
-  }
-
-  if (!option) {
-    // Reloading can leave the filter navigation closed. Re-enter IT Helpdesk,
-    // then try the Applied Filter list again.
-    await page.mouse.move(5, 300);
-    const processes = await findVisible(page,
-      s => s.getByText(/^\s*Processes\s*$/i), 15000);
-    if (processes) {
-      await processes.loc.hover();
-      await processes.loc.click();
-      const helpdesk = await findVisible(page,
-        s => s.getByText(/^\s*IT\s*Helpdesk\s*$/i), 15000);
-      if (helpdesk) {
-        await helpdesk.loc.click();
-        await page.waitForLoadState('domcontentloaded');
-        await page.waitForTimeout(3000);
-        await dismissSessionPopup(page);
-        option = await find();
-      }
-    }
-  }
-  if (!option) await fail(page, 'no-open-option', '"My Open Request" option not found, even after reloading.');
-
-  await option.loc.click();
-  await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(3000);
+  return false;
 }
 
-async function runResolution(page) {
-  if (!PASSWORD) throw new Error('Please set the ITSM_PASS environment variable');
-
-  // 1. Login
-  await page.goto(LOGIN_URL, { waitUntil: 'domcontentloaded' });
-  await page.locator('#userName').fill(USERNAME);
-  await page.locator('#password').fill(PASSWORD);
-  await page.locator('#loginId').click();
-
-  // Wait for the login page to go away before continuing
-  const leftLogin = await page.waitForFunction(
-    () => !document.querySelector('#userName'),
-    null,
-    { timeout: 30000 }
-  ).then(() => true).catch(() => false);
-  if (!leftLogin) {
-    await fail(page, 'login-failed', 'Still on the login page after submitting. Check credentials or any error message on screen.');
-  }
-  await page.waitForLoadState('domcontentloaded');
+async function openHelpdeskList(page, force = false) {
   await dismissSessionPopup(page);
+  if (!force && await isTicketListView(page)) return;
 
-  // 2. Hover the left panel, then Processes -> IT Helpdesk (searched in every frame)
   await page.mouse.move(5, 300);
   const processes = await findVisible(page,
-    s => s.getByText(/^\s*Processes\s*$/i), 30000);
-  if (!processes) await fail(page, 'no-processes', 'Processes menu not found on the main page or in any frame.');
+    s => s.getByText(/^\s*Processes\s*$/i), 15000);
+  if (!processes) await fail(page, 'no-processes',
+    'Processes menu was not available after restoring the ITSM session.');
   await processes.loc.hover();
   await processes.loc.click();
 
   const helpdesk = await findVisible(page,
     s => s.getByText(/^\s*IT\s*Helpdesk\s*$/i), 15000);
-  if (!helpdesk) await fail(page, 'no-helpdesk', 'IT Helpdesk menu item not found.');
+  if (!helpdesk) await fail(page, 'no-helpdesk',
+    'IT Helpdesk menu item was not available after opening Processes.');
   await helpdesk.loc.click();
+
+  const list = await findVisible(page, s => s.locator('#configuredFiltersList'), 20000);
+  if (!list) await fail(page, 'ticket-list-not-open',
+    'IT Helpdesk opened, but its ticket list did not load.');
+  await dismissSessionPopup(page);
+}
+
+/** Selects and verifies the actual "My Open Request" saved-filter entry. */
+async function openMyOpenRequests(page) {
+  const presetPattern = /^\s*My\s*Open\s*Request(?:\s*\([\d,]+\))?\s*$/i;
+  const findPreset = () => findVisible(page, s =>
+    s.locator('#configuredFiltersList .filterGroupLst > li > a')
+      .filter({ hasText: presetPattern }),
+    1000
+  );
+  const isFilterMenuOpen = async () => {
+    for (const frame of page.frames()) {
+      const links = frame.locator('#configuredFiltersList .filterGroupLst > li > a')
+        .filter({ visible: true });
+      if (await links.count().catch(() => 0)) return true;
+    }
+    return false;
+  };
+  const findTitle = () => findVisible(page,
+    s => s.locator('#configuredFiltersList .filterGroupTitle'), 1000);
+  const applied = () => findVisible(page, s =>
+    s.locator('#configuredFiltersList .filterGroupTitle')
+      .filter({ hasText: presetPattern }),
+    500
+  );
+
+  const clickFilterTrigger = async build => {
+    const trigger = await findVisible(page, build, 750);
+    if (!trigger) return null;
+    try {
+      await trigger.loc.click({ timeout: 2000 });
+    } catch (err) {
+      console.log(`Filter trigger click retried with DOM click: ${err.message.split('\n')[0]}`);
+      await clickByScript(trigger.loc);
+    }
+    await page.waitForTimeout(250);
+    return findPreset();
+  };
+
+  const locateOrOpenPreset = async () => {
+    let option = await findPreset();
+    if (option) return { option, alreadySelected: false };
+
+    const title = await findTitle();
+    if (title) {
+      const current = (await title.loc.innerText().catch(() => '')).trim();
+      if (presetPattern.test(current)) return { option: null, alreadySelected: true };
+    }
+
+    const triggers = [
+      s => s.locator('#configuredFiltersList .filterGroupTitle'),
+      s => s.locator('#configuredFiltersList .innerFilterStat.appliedFilter'),
+      s => s.getByText(/^\s*Select Filter\s*$/i),
+      s => s.locator('#sdFilterSetIcLnk')
+    ];
+    let menuOpen = await isFilterMenuOpen();
+    for (const build of triggers) {
+      if (menuOpen) break;
+      option = await clickFilterTrigger(build);
+      if (option) return { option, alreadySelected: false };
+      menuOpen = await isFilterMenuOpen();
+    }
+
+    if (menuOpen) {
+      for (const selector of ['#public', '#private']) {
+        const accessTab = await findVisible(page, s => s.locator(selector), 750);
+        if (!accessTab) continue;
+        try {
+          await accessTab.loc.click({ timeout: 2000 });
+        } catch (err) {
+          console.log(`Filter access-tab click retried with DOM click: ${err.message.split('\n')[0]}`);
+          await clickByScript(accessTab.loc);
+        }
+        option = await findPreset();
+        if (option) return { option, alreadySelected: false };
+      }
+    }
+    return { option: null, alreadySelected: false };
+  };
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await dismissSessionPopup(page);
+    await openHelpdeskList(page);
+
+    const selection = await locateOrOpenPreset();
+    if (selection.alreadySelected) return;
+    if (selection.option) {
+      await selection.option.loc.click();
+      await waitForTicketListReady(page);
+      if (await applied()) {
+        console.log('Verified the My Open Request filter is applied.');
+        return;
+      }
+      await dismissSessionPopup(page);
+    }
+
+    if (attempt === 0) {
+      console.log('My Open Request was not selectable; reloading and restoring the ticket list.');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+    } else if (attempt === 1) {
+      console.log('Retrying filter selection after reopening IT Helpdesk.');
+      await openHelpdeskList(page, true);
+    }
+  }
+
+  for (const frame of page.frames()) {
+    const choices = await frame.evaluate(() => ({
+      titles: Array.from(document.querySelectorAll('#configuredFiltersList .filterGroupTitle'))
+        .map(el => ({ text: (el.textContent || '').trim(), visible: el.getClientRects().length > 0 })),
+      presets: Array.from(document.querySelectorAll('#configuredFiltersList .filterGroupLst > li > a'))
+        .map(el => ({ text: (el.textContent || '').trim(), visible: el.getClientRects().length > 0 }))
+    })).catch(() => null);
+    if (choices) console.log(`Filter diagnostic ${frame.url()}: ${JSON.stringify(choices)}`);
+  }
+  await fail(page, 'no-open-option',
+    '"My Open Request" could not be opened or verified after restoring the session and retrying the filter menu.');
+}
+
+async function runResolution(page) {
+  if (!PASSWORD) throw new Error('Please set the ITSM_PASS environment variable');
+
+  // 1. Login, including any known session-conflict prompt.
+  await page.goto(LOGIN_URL, { waitUntil: 'domcontentloaded' });
+  await dismissSessionPopup(page);
+
+  // 2. Re-enter IT Helpdesk if the login flow redirected to the home page.
+  await openHelpdeskList(page);
 
   // 3. Select "My Open Request"
   await openMyOpenRequests(page);
@@ -1369,6 +1821,8 @@ async function runResolution(page) {
   console.log(`Age rule: Submitted and Last updated must be before ${fmtDate(CUTOFF)} (${AGE_MONTHS} months ago).`);
   console.log(`Ticket resolution limit: ${MAX_RESOLVE} successfully closed ticket(s).`);
   while (resolvedCount < MAX_RESOLVE) {
+    await dismissSessionPopup(page);
+    await openMyOpenRequests(page);
     const found = await getTicketRows(page);
     if (!found || found.rows.length === 0) {
       console.log('No tickets left in My Open Request.');
@@ -1409,10 +1863,35 @@ async function runResolution(page) {
     try {
       if (await resolveFromList(page, next)) resolvedCount++;
     } catch (err) {
-      if (!(err instanceof SkipTicket)) throw err;
-      skipped.push(next.ticketNo);
-      console.log(`Skipping ${next.ticketNo}: ${err.message}`);
-      await page.keyboard.press('Escape').catch(() => {});
+      if (err instanceof SkipTicket) {
+        skipped.push(next.ticketNo);
+        console.log(`Skipping ${next.ticketNo}: ${err.message}`);
+        await page.keyboard.press('Escape').catch(() => {});
+      } else {
+        const loginForm = await findVisible(page, s => s.locator('#userName'), 500);
+        let sessionPrompt = await findVisible(page,
+          s => s.getByText(/Do you want to Sign-In|Already signed in/i), 500);
+        if (sessionPrompt) {
+          const promptBox = await sessionPrompt.loc.boundingBox().catch(() => null);
+          const viewport = page.viewportSize() ||
+            await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+          if (!intersectsViewport(promptBox, viewport)) {
+            console.log('Ignoring off-screen session text while classifying the interrupted action:', {
+              frameUrl: sessionPrompt.scope.url(),
+              box: promptBox,
+            });
+            sessionPrompt = null;
+          }
+        }
+        const loginRoute = page.frames().some(frame => /LoginPage\.do/i.test(frame.url()));
+        if (!loginForm && !sessionPrompt && !loginRoute) throw err;
+
+        console.log(`${next.ticketNo}: session interrupted the action; recovering and checking the open list without retrying this ticket.`);
+        await dismissSessionPopup(page);
+        await openMyOpenRequests(page);
+        skipped.push(next.ticketNo);
+        console.log(`${next.ticketNo}: outcome may be partial; it will not be retried automatically to avoid duplicate state changes.`);
+      }
     }
 
     await openMyOpenRequests(page);

@@ -97,10 +97,10 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "failed",
-                  "duration": 154736,
+                  "duration": 306600,
                   "error": {
-                    "message": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png",
-                    "stack": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\n    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:501:5)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1398:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1453:5",
+                    "message": "Error: \"Other\" could not be selected. See the \"Reason area\" table and the candidates line in the log, and SR-07-25-27580-reason-dropdown.png. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: SR-07-25-27580-no-other.png",
+                    "stack": "Error: \"Other\" could not be selected. See the \"Reason area\" table and the candidates line in the log, and SR-07-25-27580-reason-dropdown.png. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: SR-07-25-27580-no-other.png\n    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\n    at handleViolationReason (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:978:5)\n    at resolveFromList (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1614:27)\n    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1864:11)\n    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1932:5",
                     "location": {
                       "file": "D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js",
                       "column": 9,
@@ -115,18 +115,18 @@
                         "column": 9,
                         "line": 177
                       },
-                      "message": "Error: Could not find the ticket list Next-page control. Remaining pages were not checked. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3. Screenshot: ticket-next-page-not-found.png\n\n\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m\n\u001b[2m    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\u001b[22m\n\u001b[2m    at advanceToNextTicketPage (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:501:5)\u001b[22m\n\u001b[2m    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1398:11)\u001b[22m\n\u001b[2m    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1453:5\u001b[22m"
+                      "message": "Error: \"Other\" could not be selected. See the \"Reason area\" table and the candidates line in the log, and SR-07-25-27580-reason-dropdown.png. URL: https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes. Screenshot: SR-07-25-27580-no-other.png\n\n\u001b[0m \u001b[90m 175 |\u001b[39m   \u001b[36mconst\u001b[39m file \u001b[33m=\u001b[39m \u001b[32m`${name}.png`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 176 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m file\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39m\u001b[36mcatch\u001b[39m(() \u001b[33m=>\u001b[39m {})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 177 |\u001b[39m   \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m`${message} URL: ${page.url()}. Screenshot: ${file}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 178 |\u001b[39m }\n \u001b[90m 179 |\u001b[39m\n \u001b[90m 180 |\u001b[39m \u001b[90m/**\u001b[39m\u001b[0m\n\u001b[2m    at fail (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:177:9)\u001b[22m\n\u001b[2m    at handleViolationReason (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:978:5)\u001b[22m\n\u001b[2m    at resolveFromList (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1614:27)\u001b[22m\n\u001b[2m    at runResolution (D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1864:11)\u001b[22m\n\u001b[2m    at D:\\Mirth\\l2_support_automate_pw\\tests\\sapphire-tckt-close-v1.2.spec.js:1932:5\u001b[22m"
                     }
                   ],
                   "stdout": [
                     {
+                      "text": "Submitting ITSM credentials after session expiry (attempt 1).\n"
+                    },
+                    {
                       "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Filter panel not found, reloading the ticket list.\n"
-                    },
-                    {
-                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
                       "text": "Age rule: Submitted and Last updated must be before 2026-09-09 (3 months ago).\n"
@@ -135,64 +135,1006 @@
                       "text": "Ticket resolution limit: 20 successfully closed ticket(s).\n"
                     },
                     {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                    },
+                    {
                       "text": "Fetched 4 open ticket(s): 0 eligible, 4 ignored.\n"
                     },
                     {
-                      "text": "  row INC-12-26-03254: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-07967: violated=true submitted=2026-12-08 last-updated=1 days ago eligible=false\n"
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "  row SR-12-26-06798: violated=false submitted=2026-12-07 last-updated=1 days ago eligible=false\n"
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
                       "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
                     },
                     {
-                      "text": "Filter panel is still open; clicking the Applied Filter label to close it.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
                     },
                     {
-                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 1: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 2: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 3: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: { x: \u001b[33m546\u001b[39m, y: \u001b[33m-506.9270935058594\u001b[39m, width: \u001b[33m188\u001b[39m, height: \u001b[33m21.28125\u001b[39m }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 4: no new tickets yet.\n"
+                      "text": "Scrolling loaded more tickets (attempt 1, 14 ticket(s) found).\n"
                     },
                     {
-                      "text": "Scroll attempt 5: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 6: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 7: no new tickets yet.\n"
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
                     },
                     {
-                      "text": "Scroll attempt 8: no new tickets yet.\n"
+                      "text": "Fetched 14 open ticket(s): 0 eligible, 14 ignored.\n"
                     },
                     {
-                      "text": "List header reports 330 ticket(s); 4 row(s) were read on this view.\n"
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "Saved the ticket list HTML to ticket-list-dump.html\n"
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "--- Ticket-list navigation diagnostics ---\n"
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
                     },
                     {
-                      "text": "Frame https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?changeProject=yes&projectId=3: {\"scrollContainers\":[{\"tag\":\"DIV\",\"id\":\"loader\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":169,\"clientHeight\":150},{\"tag\":\"DIV\",\"id\":\"headerMenu\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":50,\"clientHeight\":0},{\"tag\":\"NAV\",\"id\":\"\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":30,\"clientHeight\":0},{\"tag\":\"UL\",\"id\":\"\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":30,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"viewWithMenu\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":624,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"main-wrapper\",\"className\":\"inner-wrapper list-wrapper\",\"scrollTop\":0,\"scrollHeight\":480,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"filtersForm1\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":38,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"filterFormData\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":38,\"clientHeight\":0},{\"tag\":\"DIV\",\"id\":\"0\",\"className\":\"main-filter rightPanelFilter\",\"scrollTop\":0,\"scrollHeight\":723,\"clientHeight\":705},{\"tag\":\"DIV\",\"id\":\"\",\"className\":\"submitAction\",\"scrollTop\":0,\"scrollHeight\":24,\"clientHeight\":0},{\"tag\":\"A\",\"id\":\"apply-filter\",\"className\":\"create-filter\",\"scrollTop\":0,\"scrollHeight\":24,\"clientHeight\":0},{\"tag\":\"FORM\",\"id\":\"filtersForm\",\"className\":\"\",\"scrollTop\":0,\"scrollHeight\":515,\"clientHeight\":0},{\"tag\":\"SELECT\",\"id\":\"filter-Service\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":391,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-Category\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":1700,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-SubCategory\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":1700,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-Status\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":459,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-SLA\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":442,\"clientHeight\":1},{\"tag\":\"SELECT\",\"id\":\"filter-FilterBy\",\"className\":\"demo ms-offscreen\",\"scrollTop\":0,\"scrollHeight\":85,\"clientHeight\":1},{\"tag\":\"UL\",\"id\":\"mainContentDiv\",\"className\":\"mainTickets list\",\"scrollTop\":0,\"scrollHeight\":480,\"clientHeight\":0},{\"tag\":\"TEXTAREA\",\"id\":\"tempTextarea\",\"className\":\"\",\"scrollTop\":19.33333396911621,\"scrollHeight\":19,\"clientHeight\":0}],\"controls\":[{\"tag\":\"A\",\"id\":\"closeSignBlk\",\"className\":\"closeIco\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"x\"},{\"tag\":\"BUTTON\",\"id\":\"yesBtn\",\"className\":\"applyBtn yesBtn\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Yes\"},{\"tag\":\"BUTTON\",\"id\":\"noBtn\",\"className\":\"noBtn\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"No\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"homeIco\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"ticketListLi\",\"className\":\"selected\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"quickTemplate\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"mainMenu\",\"className\":\"pinPanel loadedUnpinned\",\"title\":\"Pin Panel\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdFilterSetIcLnk\",\"className\":\"setIcLnkFilter\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Filter\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":\"Sapphire\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"filterSearch contextIcon comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"createNewButton\",\"title\":\"Create New\",\"ariaLabel\":null,\"rel\":null,\"text\":\"Create New +\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"projectClick\",\"className\":\"selected\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"IT Helpdesk\"},{\"tag\":\"A\",\"id\":\"clearFilterValues\",\"className\":\"archiveIcon clearFilterPreset\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdDefaultProfile\",\"className\":\"defPro\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"archivedView\",\"className\":\"archiveIcon comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"bookmarkIco\",\"className\":\"bookmarkIco\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"gridview\",\"className\":\"switcher\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"listview\",\"className\":\"switcher active\",\"title\":\"\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"emailTorequest\",\"className\":\"emailTorequest\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"saveRecordsBtn\",\"className\":\"saveRecords\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"ico ico-search\",\"title\":\"Search\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"sdadvFilterSearch\",\"className\":\"comSprite advFilterSearch\",\"title\":\"Advanced Filter\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"createNewFilter\",\"className\":\"btn apply filtercreate comSprite\",\"title\":\"Create Filter\",\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"A\",\"id\":\"apply-filter\",\"className\":\"create-filter\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Apply\"},{\"tag\":\"A\",\"id\":\"\",\"className\":\"filterColl comSprite\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"Modification Time\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"},{\"tag\":\"BUTTON\",\"id\":\"\",\"className\":\"ms-choice\",\"title\":null,\"ariaLabel\":null,\"rel\":null,\"text\":\"ALL\"}]}\n"
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
                     },
                     {
-                      "text": "--- end navigation diagnostics ---\n"
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-506.9270935058594\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Scrolling loaded more tickets (attempt 1, 24 ticket(s) found).\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Fetched 24 open ticket(s): 7 eligible, 17 ignored.\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06541: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14148: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-03069: violated=true submitted=2025-08-04 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-13887: violated=true submitted=2025-07-31 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-29900: violated=true submitted=2025-07-30 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-28675: violated=true submitted=2025-07-29 last-updated=497 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12996: violated=true submitted=2025-07-29 last-updated=497 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12554: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27580: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12506: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "Skipping INC-07-25-13887: no visible \"Submit as:\" control.\n"
+                    },
+                    {
+                      "text": "Ticket 2: SR-07-25-29900 (violated, submitted 2025-07-30, last updated about 496 days ago)\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen sign-in text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m538.3333740234375\u001b[39m,\n    y: \u001b[33m-517.6666870117188\u001b[39m,\n    width: \u001b[33m188\u001b[39m,\n    height: \u001b[33m21.28125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: SLA violation prompt shown. Clicking Yes.\n"
+                    },
+                    {
+                      "text": "--- Yes button for SR-07-25-29900 ---\n"
+                    },
+                    {
+                      "text": "{\n  \"tag\": \"BUTTON\",\n  \"id\": \"yesBtn\",\n  \"cls\": \"applyBtn yesBtn\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": -486,\n    \"left\": 538,\n    \"width\": 79,\n    \"height\": 30\n  },\n  \"html\": \"<button id=\\\"yesBtn\\\" class=\\\"applyBtn yesBtn\\\">Yes</button>\"\n}\n"
+                    },
+                    {
+                      "text": "--- end Yes button ---\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: Yes via mouse click at centre did not open the reason form.\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: Yes via element.click() did not open the reason form.\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: reason form opened after Yes (mouse down and up events).\n"
+                    },
+                    {
+                      "text": "Selected \"Other\" from the reason dropdown.\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: reason box found by placeholder \"Enter Reason\".\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: violation reason set to \"Other\" with text \"Issue Resolved as per SLA\".\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: reason saved. Waiting for the page to settle before choosing Resolved again.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: reopening the Submit as dropdown.\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900: Resolved selected again after the reason update.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Comment field found via accessible label.\n"
+                    },
+                    {
+                      "text": "Comment fill() fallback: locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\n"
+                    },
+                    {
+                      "text": "Plain comment field reads \"▲\n◢\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "Comment editor found in frame about:blank via iframe positioned beneath the Comment label.\n"
+                    },
+                    {
+                      "text": "CKEditor API reads \"Issue Resolved\", submitted field reads \"Issue Resolved\".\n"
+                    },
+                    {
+                      "text": "Editable field reads \"Issue Resolved\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "SR-07-25-29900 resolved with comment \"Issue Resolved\"\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Fetched 34 open ticket(s): 16 eligible, 18 ignored.\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06541: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14148: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-03069: violated=true submitted=2025-08-04 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-13887: violated=true submitted=2025-07-31 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-29900: violated=true submitted=2025-07-30 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-28675: violated=true submitted=2025-07-29 last-updated=497 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12996: violated=true submitted=2025-07-29 last-updated=497 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12554: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27580: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12506: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27410: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12426: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27150: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26931: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26257: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11881: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26104: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25877: violated=true submitted=2025-07-26 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25812: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11439: violated=true submitted=2025-07-25 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "Ticket 3: SR-07-25-28675 (violated, submitted 2025-07-29, last updated about 497 days ago)\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: SLA violation prompt shown. Clicking Yes.\n"
+                    },
+                    {
+                      "text": "--- Yes button for SR-07-25-28675 ---\n"
+                    },
+                    {
+                      "text": "{\n  \"tag\": \"SPAN\",\n  \"id\": \"\",\n  \"cls\": \"\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": 251,\n    \"left\": 441,\n    \"width\": 23,\n    \"height\": 17\n  },\n  \"html\": \"<span>Yes</span>\"\n}\n"
+                    },
+                    {
+                      "text": "--- end Yes button ---\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: reason form opened after Yes (mouse click at centre).\n"
+                    },
+                    {
+                      "text": "Selected \"Other\" from the reason dropdown.\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: reason box found by placeholder \"Enter Reason\".\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: violation reason set to \"Other\" with text \"Issue Resolved as per SLA\".\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: reason saved. Waiting for the page to settle before choosing Resolved again.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: reopening the Submit as dropdown.\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675: Resolved selected again after the reason update.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Comment field found via accessible label.\n"
+                    },
+                    {
+                      "text": "Comment fill() fallback: locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\n"
+                    },
+                    {
+                      "text": "Plain comment field reads \"▲\n◢\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "Comment editor found in frame about:blank via iframe positioned beneath the Comment label.\n"
+                    },
+                    {
+                      "text": "CKEditor API reads \"Issue Resolved\", submitted field reads \"Issue Resolved\".\n"
+                    },
+                    {
+                      "text": "Editable field reads \"Issue Resolved\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "SR-07-25-28675 resolved with comment \"Issue Resolved\"\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Fetched 34 open ticket(s): 15 eligible, 19 ignored.\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06541: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14148: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-03069: violated=true submitted=2025-08-04 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-13887: violated=true submitted=2025-07-31 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-29900: violated=true submitted=2025-07-30 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-28675: violated=true submitted=2025-07-29 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12996: violated=true submitted=2025-07-29 last-updated=497 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12554: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27580: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12506: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27410: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12426: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27150: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26931: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26257: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11881: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26104: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25877: violated=true submitted=2025-07-26 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25812: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11439: violated=true submitted=2025-07-25 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "Ticket 4: INC-07-25-12996 (violated, submitted 2025-07-29, last updated about 497 days ago)\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: SLA violation prompt shown. Clicking Yes.\n"
+                    },
+                    {
+                      "text": "--- Yes button for INC-07-25-12996 ---\n"
+                    },
+                    {
+                      "text": "{\n  \"tag\": \"SPAN\",\n  \"id\": \"\",\n  \"cls\": \"\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": 251,\n    \"left\": 441,\n    \"width\": 23,\n    \"height\": 17\n  },\n  \"html\": \"<span>Yes</span>\"\n}\n"
+                    },
+                    {
+                      "text": "--- end Yes button ---\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: reason form opened after Yes (mouse click at centre).\n"
+                    },
+                    {
+                      "text": "Selected \"Other\" from the reason dropdown.\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: reason box found by placeholder \"Enter Reason\".\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: violation reason set to \"Other\" with text \"Issue Resolved as per SLA\".\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: reason saved. Waiting for the page to settle before choosing Resolved again.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: reopening the Submit as dropdown.\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996: Resolved selected again after the reason update.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Comment field found via accessible label.\n"
+                    },
+                    {
+                      "text": "Comment fill() fallback: locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\n"
+                    },
+                    {
+                      "text": "Plain comment field reads \"▲\n◢\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "Comment editor found in frame about:blank via iframe positioned beneath the Comment label.\n"
+                    },
+                    {
+                      "text": "CKEditor API reads \"Issue Resolved\", submitted field reads \"Issue Resolved\".\n"
+                    },
+                    {
+                      "text": "Editable field reads \"Issue Resolved\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "INC-07-25-12996 resolved with comment \"Issue Resolved\"\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Fetched 34 open ticket(s): 14 eligible, 20 ignored.\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06541: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14148: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-03069: violated=true submitted=2025-08-04 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-13887: violated=true submitted=2025-07-31 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-29900: violated=true submitted=2025-07-30 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-28675: violated=true submitted=2025-07-29 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12996: violated=true submitted=2025-07-29 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12554: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27580: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12506: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27410: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12426: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27150: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26931: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26257: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11881: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26104: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25877: violated=true submitted=2025-07-26 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25812: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11439: violated=true submitted=2025-07-25 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "Ticket 5: INC-07-25-12554 (violated, submitted 2025-07-28, last updated about 498 days ago)\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: SLA violation prompt shown. Clicking Yes.\n"
+                    },
+                    {
+                      "text": "--- Yes button for INC-07-25-12554 ---\n"
+                    },
+                    {
+                      "text": "{\n  \"tag\": \"SPAN\",\n  \"id\": \"\",\n  \"cls\": \"\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": 251,\n    \"left\": 441,\n    \"width\": 23,\n    \"height\": 17\n  },\n  \"html\": \"<span>Yes</span>\"\n}\n"
+                    },
+                    {
+                      "text": "--- end Yes button ---\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: reason form opened after Yes (mouse click at centre).\n"
+                    },
+                    {
+                      "text": "Selected \"Other\" from the reason dropdown.\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: reason box found by placeholder \"Enter Reason\".\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: violation reason set to \"Other\" with text \"Issue Resolved as per SLA\".\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: reason saved. Waiting for the page to settle before choosing Resolved again.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: reopening the Submit as dropdown.\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554: Resolved selected again after the reason update.\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Comment field found via accessible label.\n"
+                    },
+                    {
+                      "text": "Comment fill() fallback: locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\n"
+                    },
+                    {
+                      "text": "Plain comment field reads \"▲\n◢\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "Comment editor found in frame about:blank via iframe positioned beneath the Comment label.\n"
+                    },
+                    {
+                      "text": "CKEditor API reads \"Issue Resolved\", submitted field reads \"Issue Resolved\".\n"
+                    },
+                    {
+                      "text": "Editable field reads \"Issue Resolved\", submitted value reads \"Issue Resolved\", warning visible: false\n"
+                    },
+                    {
+                      "text": "INC-07-25-12554 resolved with comment \"Issue Resolved\"\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "Fetched 34 open ticket(s): 13 eligible, 21 ignored.\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-09111: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-08984: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-12-26-03433: violated=false submitted=2026-12-09 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-12-26-05189: violated=true submitted=2026-12-05 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22290: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-11-25-22285: violated=true submitted=2025-11-22 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-10-25-02438: violated=true submitted=2025-10-07 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-22620: violated=true submitted=2025-08-25 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-09825: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21602: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-21596: violated=true submitted=2025-08-23 last-updated=1 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06608: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14395: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14295: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-08-25-06541: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-14148: violated=true submitted=2025-08-16 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-08-25-03069: violated=true submitted=2025-08-04 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-13887: violated=true submitted=2025-07-31 last-updated=496 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-29900: violated=true submitted=2025-07-30 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-28675: violated=true submitted=2025-07-29 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12996: violated=true submitted=2025-07-29 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12554: violated=true submitted=2025-07-28 last-updated=0 days ago eligible=false\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27580: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12506: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27410: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-12426: violated=true submitted=2025-07-28 last-updated=498 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-27150: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26931: violated=true submitted=2025-07-28 last-updated=499 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26257: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11881: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-26104: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25877: violated=true submitted=2025-07-26 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row SR-07-25-25812: violated=true submitted=2025-07-26 last-updated=500 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "  row INC-07-25-11439: violated=true submitted=2025-07-25 last-updated=501 days ago eligible=true\n"
+                    },
+                    {
+                      "text": "Ticket 6: SR-07-25-27580 (violated, submitted 2025-07-28, last updated about 498 days ago)\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen \"Already signed in\" text match: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
+                    },
+                    {
+                      "text": "SR-07-25-27580: SLA violation prompt shown. Clicking Yes.\n"
+                    },
+                    {
+                      "text": "--- Yes button for SR-07-25-27580 ---\n"
+                    },
+                    {
+                      "text": "{\n  \"tag\": \"SPAN\",\n  \"id\": \"\",\n  \"cls\": \"\",\n  \"type\": null,\n  \"onclick\": null,\n  \"formId\": null,\n  \"rect\": {\n    \"top\": 251,\n    \"left\": 441,\n    \"width\": 23,\n    \"height\": 17\n  },\n  \"html\": \"<span>Yes</span>\"\n}\n"
+                    },
+                    {
+                      "text": "--- end Yes button ---\n"
+                    },
+                    {
+                      "text": "SR-07-25-27580: reason form opened after Yes (mouse click at centre).\n"
+                    },
+                    {
+                      "text": "Reason field is not visible yet; trying to expand its section.\n"
+                    },
+                    {
+                      "text": "No reason dropdown control found below the form label.\n"
+                    },
+                    {
+                      "text": "--- Reason area for SR-07-25-27580 ---\n"
+                    },
+                    {
+                      "text": "┌─────────┬──────────┬──────────────────────┬──────────────────────────────────────────────┬─────┬──────┬───────┬────────┐\n│ (index) │ tag      │ cls                  │ text                                         │ top │ left │ width │ height │\n├─────────┼──────────┼──────────────────────┼──────────────────────────────────────────────┼─────┼──────┼───────┼────────┤\n│ 0       │ \u001b[32m'LI'\u001b[39m     │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Reports\\n                  \\n             '\u001b[39m │ \u001b[33m217\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 1       │ \u001b[32m'A'\u001b[39m      │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Reports'\u001b[39m                                    │ \u001b[33m217\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 2       │ \u001b[32m'DIV'\u001b[39m    │ \u001b[32m'iconSett'\u001b[39m           │ \u001b[32m''\u001b[39m                                           │ \u001b[33m217\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 3       │ \u001b[32m'I'\u001b[39m      │ \u001b[32m'icon icon-report'\u001b[39m   │ \u001b[32m''\u001b[39m                                           │ \u001b[33m230\u001b[39m │ \u001b[33m14\u001b[39m   │ \u001b[33m18\u001b[39m    │ \u001b[33m22\u001b[39m     │\n│ 4       │ \u001b[32m'LI'\u001b[39m     │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Quick Template'\u001b[39m                             │ \u001b[33m259\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 5       │ \u001b[32m'A'\u001b[39m      │ \u001b[32m'quickTemplate'\u001b[39m      │ \u001b[32m'Quick Template'\u001b[39m                             │ \u001b[33m259\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 6       │ \u001b[32m'DIV'\u001b[39m    │ \u001b[32m'iconSett'\u001b[39m           │ \u001b[32m''\u001b[39m                                           │ \u001b[33m259\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 7       │ \u001b[32m'I'\u001b[39m      │ \u001b[32m'icon icon-qt'\u001b[39m       │ \u001b[32m''\u001b[39m                                           │ \u001b[33m272\u001b[39m │ \u001b[33m14\u001b[39m   │ \u001b[33m20\u001b[39m    │ \u001b[33m25\u001b[39m     │\n│ 8       │ \u001b[32m'LI'\u001b[39m     │ \u001b[32m''\u001b[39m                   │ \u001b[32m'My Asset'\u001b[39m                                   │ \u001b[33m301\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 9       │ \u001b[32m'A'\u001b[39m      │ \u001b[32m''\u001b[39m                   │ \u001b[32m'My Asset'\u001b[39m                                   │ \u001b[33m301\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 10      │ \u001b[32m'DIV'\u001b[39m    │ \u001b[32m'iconSett'\u001b[39m           │ \u001b[32m''\u001b[39m                                           │ \u001b[33m301\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 11      │ \u001b[32m'I'\u001b[39m      │ \u001b[32m'icon icon-asset'\u001b[39m    │ \u001b[32m''\u001b[39m                                           │ \u001b[33m314\u001b[39m │ \u001b[33m14\u001b[39m   │ \u001b[33m18\u001b[39m    │ \u001b[33m22\u001b[39m     │\n│ 12      │ \u001b[32m'LI'\u001b[39m     │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Organization Chart'\u001b[39m                         │ \u001b[33m343\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 13      │ \u001b[32m'A'\u001b[39m      │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Organization Chart'\u001b[39m                         │ \u001b[33m343\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 14      │ \u001b[32m'DIV'\u001b[39m    │ \u001b[32m'iconSett'\u001b[39m           │ \u001b[32m''\u001b[39m                                           │ \u001b[33m343\u001b[39m │ \u001b[33m0\u001b[39m    │ \u001b[33m45\u001b[39m    │ \u001b[33m42\u001b[39m     │\n│ 15      │ \u001b[32m'I'\u001b[39m      │ \u001b[32m'icon icon-orgChart'\u001b[39m │ \u001b[32m''\u001b[39m                                           │ \u001b[33m356\u001b[39m │ \u001b[33m14\u001b[39m   │ \u001b[33m20\u001b[39m    │ \u001b[33m22\u001b[39m     │\n│ 16      │ \u001b[32m'A'\u001b[39m      │ \u001b[32m'setIcLnkFilter'\u001b[39m     │ \u001b[32m'Filter'\u001b[39m                                     │ \u001b[33m332\u001b[39m │ \u001b[33m1226\u001b[39m │ \u001b[33m39\u001b[39m    │ \u001b[33m37\u001b[39m     │\n│ 17      │ \u001b[32m'SPAN'\u001b[39m   │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Filter'\u001b[39m                                     │ \u001b[33m336\u001b[39m │ \u001b[33m1233\u001b[39m │ \u001b[33m35\u001b[39m    │ \u001b[33m25\u001b[39m     │\n│ 18      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Hyperion FCCS'\u001b[39m                              │ \u001b[33m214\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 19      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'IT Operational Activity'\u001b[39m                    │ \u001b[33m231\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 20      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'IT Security Activity'\u001b[39m                       │ \u001b[33m248\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 21      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'IT SOC Operations'\u001b[39m                          │ \u001b[33m265\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 22      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Maintenance'\u001b[39m                                │ \u001b[33m282\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 23      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Network'\u001b[39m                                    │ \u001b[33m299\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 24      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'OPS Command Center'\u001b[39m                         │ \u001b[33m316\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 25      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Payment Gateway'\u001b[39m                            │ \u001b[33m333\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 26      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Printer'\u001b[39m                                    │ \u001b[33m350\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 27      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Security Incident'\u001b[39m                          │ \u001b[33m367\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 28      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Server'\u001b[39m                                     │ \u001b[33m384\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 29      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Software'\u001b[39m                                   │ \u001b[33m401\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 30      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Storage'\u001b[39m                                    │ \u001b[33m418\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m4\u001b[39m     │ \u001b[33m17\u001b[39m     │\n│ 31      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'AD & DNS  76'\u001b[39m                               │ \u001b[33m206\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 32      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Admission  77'\u001b[39m                              │ \u001b[33m223\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 33      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Agreement Creation  77'\u001b[39m                     │ \u001b[33m240\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 34      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Ahc  77'\u001b[39m                                    │ \u001b[33m257\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 35      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'AHC New UIUX  77'\u001b[39m                           │ \u001b[33m274\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 36      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'All in one desktop  78'\u001b[39m                     │ \u001b[33m291\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 37      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'All in one printer  79'\u001b[39m                     │ \u001b[33m308\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 38      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Allied charges - MRD/Nutrition/Nursing/M'\u001b[39m   │ \u001b[33m325\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n│ 39      │ \u001b[32m'OPTION'\u001b[39m │ \u001b[32m''\u001b[39m                   │ \u001b[32m'Ambulatory care  77'\u001b[39m                        │ \u001b[33m342\u001b[39m │ \u001b[33m1578\u001b[39m │ \u001b[33m22\u001b[39m    │ \u001b[33m17\u001b[39m     │\n└─────────┴──────────┴──────────────────────┴──────────────────────────────────────────────┴─────┴──────┴───────┴────────┘\n"
+                    },
+                    {
+                      "text": "--- end reason area ---\n"
+                    },
+                    {
+                      "text": "Ignoring off-screen session text while classifying the interrupted action: {\n  frameUrl: \u001b[32m'https://itsmhd.apollohospitals.com/ITSM/viewTicketList.do?isHomePageClick=yes'\u001b[39m,\n  box: {\n    x: \u001b[33m522.3333740234375\u001b[39m,\n    y: \u001b[33m-549\u001b[39m,\n    width: \u001b[33m300\u001b[39m,\n    height: \u001b[33m27.92706298828125\u001b[39m\n  }\n}\n"
                     },
                     {
                       "text": "All browser sessions closed.\n"
@@ -200,7 +1142,7 @@
                   ],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-09T04:50:45.225Z",
+                  "startTime": "2026-12-09T10:16:03.047Z",
                   "annotations": [
                     {
                       "type": "serial",
@@ -235,7 +1177,7 @@
           ],
           "id": "4430a02c646efb6c28b9-b88fbad7e29888624e1b",
           "file": "sapphire-tckt-close-v1.2.spec.js",
-          "line": 1450,
+          "line": 1929,
           "column": 1
         }
       ]
@@ -243,8 +1185,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-09T04:50:42.936Z",
-    "duration": 158211.065,
+    "startTime": "2026-12-09T10:16:02.028Z",
+    "duration": 308665.689,
     "expected": 0,
     "skipped": 0,
     "unexpected": 1,
