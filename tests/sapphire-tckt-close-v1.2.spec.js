@@ -11,6 +11,8 @@ const DRY_RUN = !CONFIRM_RESOLVE;
 
 // Safety cap: the most tickets one run will resolve
 const MAX_RESOLVE = parseInt(process.env.MAX_RESOLVE || '50', 10);
+// Reload the ITSM page after this many closes, to keep the browser responsive
+const REFRESH_EVERY = parseInt(process.env.REFRESH_EVERY || '5', 10);
 
 // A ticket is closed only if it is Violated AND both "Submitted" and "Last updated"
 // are older than this many months.
@@ -1817,6 +1819,7 @@ async function runResolution(page) {
   const handled = new Set();
   const skipped = [];
   let resolvedCount = 0;
+  let lastRefreshAt = 0;
 
   console.log(`Age rule: Submitted and Last updated must be before ${fmtDate(CUTOFF)} (${AGE_MONTHS} months ago).`);
   console.log(`Ticket resolution limit: ${MAX_RESOLVE} successfully closed ticket(s).`);
@@ -1892,6 +1895,15 @@ async function runResolution(page) {
         skipped.push(next.ticketNo);
         console.log(`${next.ticketNo}: outcome may be partial; it will not be retried automatically to avoid duplicate state changes.`);
       }
+    }
+
+    if (resolvedCount - lastRefreshAt >= REFRESH_EVERY && resolvedCount < MAX_RESOLVE) {
+      lastRefreshAt = resolvedCount;
+      console.log(`Refreshing the ITSM page after ${resolvedCount} close(s) to keep it responsive.`);
+      await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+      await page.waitForTimeout(3000);
+      await dismissSessionPopup(page);
+      await waitForTicketListReady(page);
     }
 
     await openMyOpenRequests(page);
